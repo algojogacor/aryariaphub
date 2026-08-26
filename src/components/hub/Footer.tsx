@@ -2,13 +2,15 @@
 
 import { Instagram, Linkedin, Github, MessageCircle, Mail } from "lucide-react";
 import { CopyButton } from "./CopyButton";
+import { ShareButton } from "./ShareButton";
 import { LocalTime } from "./LocalTime";
 
 interface FooterProps {
   copy: {
     name: string;
-    year: string;
     place: string;
+    shareAria: string;
+    copyAllAria: string;
     aria: {
       instagram: string;
       linkedin: string;
@@ -22,7 +24,11 @@ interface FooterProps {
     copied: string;
     copyEmailAria: string;
     emailCopied: string;
+    allCopied: string;
+    pageCopied: string;
   };
+  /** plain-text directory of every product link, for the copy-all action */
+  allLinksText: string;
 }
 
 interface SocialLink {
@@ -37,10 +43,11 @@ interface SocialLink {
 }
 
 /**
- * Minimal footer: the name, the year, and the socials, plus a small
- * copy-email action. Sits flush at the bottom (mt-auto on the layout).
+ * Minimal footer: the name, the year, and the socials, plus small
+ * utility actions (copy email, copy every link, share). Sits flush at
+ * the bottom (mt-auto on the layout).
  */
-export function Footer({ copy, clipboard }: FooterProps) {
+export function Footer({ copy, clipboard, allLinksText }: FooterProps) {
   const socials: SocialLink[] = [
     { href: "https://instagram.com/aryariap", label: copy.aria.instagram, icon: Instagram },
     { href: "https://linkedin.com/in/aryariap", label: copy.aria.linkedin, icon: Linkedin },
@@ -53,10 +60,16 @@ export function Footer({ copy, clipboard }: FooterProps) {
     <footer className="mt-auto border-t border-ink/10 bg-surface">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-10">
         <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
-          <span className="font-display text-xl font-semibold tracking-tight text-ink">
+          <span className="inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-ink">
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 rotate-45 bg-action"
+            />
             {copy.name}
           </span>
-          <span className="text-sm text-ink/50">{copy.year}</span>
+          <span className="text-sm text-ink/50" suppressHydrationWarning>
+            {new Date().getFullYear()}
+          </span>
           <span aria-hidden="true" className="text-ink/25 hidden sm:inline">
             ·
           </span>
@@ -86,6 +99,19 @@ export function Footer({ copy, clipboard }: FooterProps) {
               </li>
             ))}
             <li aria-hidden="true" className="mx-1 hidden h-5 w-px bg-ink/15 sm:block" />
+            <li>
+              <ShareButton
+                ariaLabel={copy.shareAria}
+                fallbackToast={clipboard.pageCopied}
+              />
+            </li>
+            <li>
+              <CopyButton
+                value={allLinksText}
+                ariaLabel={copy.copyAllAria}
+                successMessage={clipboard.allCopied}
+              />
+            </li>
             <li>
               <CopyButton
                 value="hello@aryariap.my.id"

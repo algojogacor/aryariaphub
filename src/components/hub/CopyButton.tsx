@@ -44,7 +44,7 @@ export function CopyButton({ value, ariaLabel, successMessage }: CopyButtonProps
       onClick={handleClick}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="relative z-10 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-ink/10 bg-base text-ink/50 transition-all duration-200 hover:border-action/40 hover:text-action hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:scale-95 active:translate-y-0"
+      className="relative z-10 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-ink/10 bg-base text-ink/50 transition-all duration-200 hover:border-action/40 hover:text-action hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:scale-95 active:translate-y-0"
     >
       <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
     </button>

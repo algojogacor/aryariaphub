@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   title: "aryariap - products by one person",
   description:
     "A single page listing the products built by Arya Rizky Ardhi Pratama: ForUnair, KontrakPaham, GriyaLapor, and more. Working tools, made in Surabaya.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "aryariap",
     "Arya Rizky Ardhi Pratama",
@@ -38,6 +41,7 @@ export const metadata: Metadata = {
       "One place to find every product built by Arya Rizky Ardhi Pratama. Working tools, made in Surabaya.",
     siteName: "aryariap",
     type: "website",
+    locale: "en_US",
     images: [
       {
         url: "/og-image.png",

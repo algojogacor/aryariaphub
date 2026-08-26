@@ -103,6 +103,8 @@ export interface Copy {
     copied: string;
     copyEmailAria: string;
     emailCopied: string;
+    allCopied: string;
+    pageCopied: string;
   };
   identity: {
     label: string;
@@ -111,17 +113,22 @@ export interface Copy {
   palette: {
     label: string;
     placeholder: string;
-    openHint: string;
-    copyHint: string;
     portfolioRow: string;
     emailRow: string;
+    allLinksRow: string;
     empty: string;
     escKey: string;
+    hints: {
+      move: string;
+      open: string;
+      close: string;
+    };
   };
   footer: {
     name: string;
-    year: string;
     place: string;
+    shareAria: string;
+    copyAllAria: string;
     aria: {
       instagram: string;
       linkedin: string;
@@ -184,6 +191,8 @@ export const copy: Record<Lang, Copy> = {
       copied: "Link copied",
       copyEmailAria: "Copy the email address",
       emailCopied: "Email address copied",
+      allCopied: "All links copied",
+      pageCopied: "Page link copied",
     },
     identity: {
       label: "Built by one person",
@@ -192,17 +201,22 @@ export const copy: Record<Lang, Copy> = {
     palette: {
       label: "Quick find",
       placeholder: "Type to filter...",
-      openHint: "Enter to open",
-      copyHint: "Enter to copy",
       portfolioRow: "Portfolio",
       emailRow: "Email",
+      allLinksRow: "Copy all links",
       empty: "Nothing matches that.",
       escKey: "Esc",
+      hints: {
+        move: "Move",
+        open: "Open",
+        close: "Close",
+      },
     },
     footer: {
       name: "aryariap",
-      year: "2025",
       place: "Surabaya",
+      shareAria: "Share this page",
+      copyAllAria: "Copy all product links",
       aria: {
         instagram: "aryariap on Instagram",
         linkedin: "aryariap on LinkedIn",
@@ -263,6 +277,8 @@ export const copy: Record<Lang, Copy> = {
       copied: "Tautan disalin",
       copyEmailAria: "Salin alamat email",
       emailCopied: "Alamat email disalin",
+      allCopied: "Semua tautan disalin",
+      pageCopied: "Tautan halaman disalin",
     },
     identity: {
       label: "Dibuat oleh satu orang",
@@ -271,17 +287,22 @@ export const copy: Record<Lang, Copy> = {
     palette: {
       label: "Cari cepat",
       placeholder: "Ketik untuk menyaring...",
-      openHint: "Enter untuk buka",
-      copyHint: "Enter untuk salin",
       portfolioRow: "Portofolio",
       emailRow: "Email",
+      allLinksRow: "Salin semua tautan",
       empty: "Tidak ada yang cocok.",
       escKey: "Esc",
+      hints: {
+        move: "Pindah",
+        open: "Buka",
+        close: "Tutup",
+      },
     },
     footer: {
       name: "aryariap",
-      year: "2025",
       place: "Surabaya",
+      shareAria: "Bagikan halaman ini",
+      copyAllAria: "Salin semua tautan produk",
       aria: {
         instagram: "aryariap di Instagram",
         linkedin: "aryariap di LinkedIn",

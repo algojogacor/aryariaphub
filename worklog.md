@@ -166,3 +166,37 @@ Stage Summary:
 - Current status: stable, zero known bugs; every original brief constraint holds (one persistent UI element, asymmetrical layout, no em dashes, no banned words, mobile-first 375px, light palette).
 - Unresolved/risks: (a) metadataBase/sitemap/robots/manifest still assume https://aryariap.my.id, owner must adjust if the hub lives elsewhere; (b) WhatsApp number remains the owner's placeholder by design; (c) palette "open" rows rely on window.open under Enter: popup blockers honor the keyboard activation, but if a strict blocker interferes the rows remain clickable anchors; (d) icons are baked PNGs: regenerate via the same HTML+screenshot method if the wordmark changes.
 - Priority recommendations for next round: (1) owner-facing checklist doc for replacing placeholder WhatsApp number + production domain in metadataBase/sitemap/robots/manifest; (2) consider caching the palette open state per session for repeat visitors (currently always fresh); (3) optional: add QR-code per product for desk-to-phone handoff if the owner approves an external dependency or a tiny hand-rolled encoder; (4) production build smoke test on Vercel (dev-mode vitals recorded, prod numbers will differ).
+
+---
+Task ID: 6
+Agent: webDevReview (cron 337769)
+Task: Periodic review round. Baseline QA, then fix the one real bug found (stale footer year) and add new features (share, copy-all-links, palette keyboard legend) plus styling/a11y refinements (forced-colors, footer diamond motif, glyph tilt, canonical + OG locale, 40px utility buttons).
+
+Work Log:
+- Baseline QA (fresh session): HTTP 200, zero page errors, clean console, 1 h1 / 3 h2, 10 external links all noopener+noreferrer, 375px overflow 0 with zero offenders, all 7 reveals reach opacity 1, palette open/close cycle intact (6 rows), TTFB 56ms, clock 16:00 WIB correct.
+- BUG FOUND AND FIXED: footer year was the hardcoded string "2025" while the current year is 2026. Removed `year` from i18n (EN+ID) and FooterProps; the footer now renders `new Date().getFullYear()` inside a `suppressHydrationWarning` span (server/client agree; year-boundary edge guarded). Verified rendering "2026" in EN and ID.
+- NEW FEATURE share button (`ShareButton.tsx`): Web Share API first (`navigator.share({title, url})`, silent on user abort), clipboard-copy fallback with "Page link copied" toast where the API is missing. Headless has no navigator.share, so the fallback path was exercised end to end: clipboard stub received `http://localhost:3000/`, toast shown.
+- NEW FEATURE copy-all-links: page.tsx builds a plain-text directory (aryariap + 4 products + portfolio, "Name: URL" lines) consumed by two entry points: a footer CopyButton (reuses the generic component, "All links copied" toast) and a new 7th palette row ("Copy all links" / "Salin semua tautan", kind copy). Verified both: footer click copied exactly 6 lines; palette filter "all" leaves 1 row, End+Enter copies and closes with toast.
+- NEW FEATURE palette keyboard legend: bottom bar inside the palette with keycap chips (`.qf-kbd` class: 1px border + 2px bottom border, rounded, base bg) showing "↑↓ Move / ↵ Open / Esc Close" (ID: Pindah / Buka / Tutup). The redundant Esc chip in the palette header was removed; the previously dead `openHint`/`copyHint` i18n strings were replaced by the new `palette.hints{move,open,close}` shape.
+- STYLING forced-colors support: `@media (forced-colors: active)` hides the grain texture, strips card shadows, and keeps decorative accents (card accent bars, kbd chips) visible via forced-color-adjust. Verified the media rule compiles into the served CSS (recursive CSSOM scan).
+- STYLING footer diamond: the footer wordmark now carries the tiny terracotta rotate-45 diamond, echoing the section eyebrow markers (motif consistency).
+- STYLING glyph tilt: product glyph tiles get `group-hover:-rotate-3` on card hover (hover-capable devices only), joining the existing lift.
+- STYLING touch targets: CopyButton + ShareButton bumped from 36px to 40px (h-10 w-10), matching the social icon buttons; all footer interactive elements now uniform 40px.
+- SEO metadata: `alternates.canonical: "/"` and `openGraph.locale: "en_US"` added; verified in head (`<link rel=canonical href=https://aryariap.my.id/>`, `og:locale`).
+- i18n: added footer.shareAria/copyAllAria, clipboard.allCopied/pageCopied, palette.allLinksRow + hints (EN+ID). Full copy re-audit on rendered page: 0 em dashes, 0 en dashes, 0 banned words.
+
+Verification (agent-browser + VLM):
+- Fresh session after all changes: zero page errors, clean console, lint passes, dev log 200s only.
+- Footer: year 2026, diamond marker present, three utility buttons all 40x40 with aria-label + title, socials unchanged.
+- Share fallback: copies current URL + "Page link copied" toast. Copy-all: exact 6-line directory + "All links copied" toast. Copy email: unchanged.
+- Palette: 7 rows, filter works, keyboard legend renders EN + ID, Esc chip removed from header, Tab loop unaffected (legend has no focusable elements), open/close and body-scroll lock intact.
+- Language: ID mode shows all new strings ("Bagikan halaman ini", "Salin semua tautan produk", "↑↓ Pindah / ↵ Buka / Esc Tutup"); ?lang= URL sync unchanged.
+- Mobile 375x812 full scroll: overflow 0, zero offenders, all 7 reveals reach opacity 1, footer buttons wrap cleanly.
+- VLM reviews: footer mobile + footer desktop + palette open all pass (alignment, spacing, wrapping clean); featured cards verified fully rendered (glyph tiles, titles, descriptions, link rows).
+- NOTE (test-env artifact, not a bug): full-page screenshots render mid-page cards at reveal-progress opacity because Playwright's virtual viewport breaks `animation-timeline: view()` progress. Viewport-sized screenshots and DOM checks confirm all cards render at opacity 1 (heights 446/382/200/156px) at both 900px and 2600px viewports.
+
+Stage Summary:
+- Stage 6 complete: stale-year bug fixed (dynamic year), share button with Web Share + clipboard fallback, copy-all-links directory (footer button + palette row), palette keyboard legend, forced-colors support, footer diamond motif, glyph hover tilt, 40px uniform touch targets, canonical + OG locale.
+- Current status: stable, zero known bugs; every original brief constraint holds (one persistent UI element, asymmetrical layout, no em dashes, no banned words, mobile-first 375px, light palette, no UI libraries).
+- Unresolved/risks: (a) metadataBase/sitemap/robots/manifest still assume https://aryariap.my.id, owner must adjust if the hub lives elsewhere; (b) WhatsApp number remains the owner's placeholder by design; (c) navigator.share success/abort paths cannot be exercised in headless (fallback path verified; share-abort is a silent return by design); (d) full-page screenshot QA is unreliable for this site due to scroll-driven reveals, use viewport captures instead.
+- Priority recommendations for next round: (1) owner pre-launch checklist (replace WhatsApp placeholder, confirm production domain in metadataBase/sitemap/robots/manifest, regenerate OG image if domain changes); (2) consider next/og dynamic OG route only if products change often (static PNG already optimized); (3) optional dark-mode variant remains out of scope per brief; (4) production Vercel build smoke test to record prod vitals against the dev-mode baseline.

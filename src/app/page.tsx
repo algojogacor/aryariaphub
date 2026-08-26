@@ -96,6 +96,14 @@ export default function Home() {
     name: meta.name,
   }));
 
+  /* Plain-text directory of every product: what the copy-all buttons
+     put on the clipboard (footer button + palette row). */
+  const allLinksText = [
+    t.footer.name,
+    ...[...featuredMeta, ...secondaryMeta].map((meta) => `${meta.name}: ${meta.url}`),
+    `${t.palette.portfolioRow}: https://portfolio.aryariap.my.id`,
+  ].join("\n");
+
   const paletteItems: PaletteItem[] = [
     ...[...featuredProducts, ...secondaryProducts].map((product) => ({
       id: product.id,
@@ -119,6 +127,15 @@ export default function Home() {
       kind: "copy" as const,
       value: "hello@aryariap.my.id",
       successMessage: t.clipboard.emailCopied,
+    },
+    {
+      id: "all-links",
+      name: t.palette.allLinksRow,
+      domain: "aryariap.my.id",
+      url: "",
+      kind: "copy" as const,
+      value: allLinksText,
+      successMessage: t.clipboard.allCopied,
     },
   ];
 
@@ -164,7 +181,7 @@ export default function Home() {
         <IdentityBlock label={t.identity.label} aria={t.identity.aria} />
       </main>
 
-      <Footer copy={t.footer} clipboard={t.clipboard} />
+      <Footer copy={t.footer} clipboard={t.clipboard} allLinksText={allLinksText} />
 
       <ToastHost />
 
@@ -174,6 +191,7 @@ export default function Home() {
         placeholder={t.palette.placeholder}
         empty={t.palette.empty}
         escKey={t.palette.escKey}
+        hints={t.palette.hints}
         items={paletteItems}
       />
     </div>

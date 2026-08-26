@@ -242,6 +242,24 @@
   animation: hub-palette-backdrop-in 0.18s ease-out both;
 }
 
+/* Tiny keycap chips in the palette keyboard legend */
+.qf-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  padding: 0.06rem 0.28rem;
+  border: 1px solid rgb(26 26 26 / 0.18);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  background: var(--color-base);
+  font-family: inherit;
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgb(26 26 26 / 0.55);
+}
+
 /* ------------------------------------------------------------------
    View Transitions (language switch cross-fade).
    The call is guarded by prefers-reduced-motion in JS; this only
@@ -251,6 +269,30 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.22s;
+}
+
+/* ------------------------------------------------------------------
+   Forced colors (Windows High Contrast): structure comes from borders
+   and text, never from shadows or texture.
+------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .grain {
+    display: none;
+  }
+
+  .card-lift,
+  .card-lift:hover,
+  .card-lift:active {
+    box-shadow: none !important;
+  }
+
+  /* Decorative diamonds, accent bars and dashes keep a system color so
+     they remain visible instead of collapsing into the background. */
+  .card-lift > span[aria-hidden="true"],
+  .qf-kbd {
+    forced-color-adjust: none;
+  }
 }
 
 /* ------------------------------------------------------------------

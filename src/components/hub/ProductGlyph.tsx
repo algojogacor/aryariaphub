@@ -30,7 +30,7 @@ export function ProductGlyph({ glyph, accent }: ProductGlyphProps) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-base transition-all duration-300 group-hover:-translate-y-0.5 ${tone}`}
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-base transition-all duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-3 ${tone}`}
     >
       <Icon size={20} strokeWidth={1.75} />
     </span>

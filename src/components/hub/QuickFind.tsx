@@ -27,6 +27,11 @@ interface QuickFindProps {
   placeholder: string;
   empty: string;
   escKey: string;
+  hints: {
+    move: string;
+    open: string;
+    close: string;
+  };
   items: PaletteItem[];
 }
 
@@ -41,7 +46,7 @@ interface QuickFindProps {
  * Rows stay real anchors and buttons (middle-click and cmd-click work);
  * Enter simply clicks the highlighted one.
  */
-export function QuickFind({ label, placeholder, empty, escKey, items }: QuickFindProps) {
+export function QuickFind({ label, placeholder, empty, escKey, hints, items }: QuickFindProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
@@ -211,7 +216,7 @@ export function QuickFind({ label, placeholder, empty, escKey, items }: QuickFin
         onMouseDown={(event) => event.stopPropagation()}
         className="palette-in relative flex max-h-[70vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-ink/10 bg-base shadow-[0_24px_60px_-20px_rgb(26_26_26/0.4)]"
       >
-        {/* Header: label + escape chip */}
+        {/* Header: label only; the full keyboard legend lives in the footer bar */}
         <div className="flex items-center justify-between gap-3 border-b border-ink/10 px-4 pt-3 pb-2.5">
           <p
             id="qf-title"
@@ -220,9 +225,6 @@ export function QuickFind({ label, placeholder, empty, escKey, items }: QuickFin
             <Search size={11} strokeWidth={2.25} aria-hidden="true" className="text-action" />
             {label}
           </p>
-          <span className="rounded-md border border-ink/15 px-1.5 py-0.5 text-[0.62rem] font-semibold tracking-wide text-ink/40">
-            {escKey}
-          </span>
         </div>
 
         {/* Filter field */}
@@ -308,6 +310,22 @@ export function QuickFind({ label, placeholder, empty, escKey, items }: QuickFin
             })}
           </ul>
         )}
+
+        {/* Keyboard legend: matches what the palette actually understands */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-ink/10 bg-surface/60 px-4 py-2.5">
+          <span className="flex items-center gap-1.5 text-[0.65rem] font-medium text-ink/45">
+            <kbd className="qf-kbd" aria-hidden="true">&#8593;&#8595;</kbd>
+            {hints.move}
+          </span>
+          <span className="flex items-center gap-1.5 text-[0.65rem] font-medium text-ink/45">
+            <kbd className="qf-kbd" aria-hidden="true">&#8629;</kbd>
+            {hints.open}
+          </span>
+          <span className="flex items-center gap-1.5 text-[0.65rem] font-medium text-ink/45">
+            <kbd className="qf-kbd" aria-hidden="true">{escKey}</kbd>
+            {hints.close}
+          </span>
+        </div>
       </div>
     </div>
   );
