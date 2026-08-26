@@ -11,12 +11,24 @@ interface IdentityBlockProps {
 /**
  * The closing pointer to the portfolio.
  * One line, one link, nothing else competing for attention.
+ * Carries the third section index (03) for editorial rhythm.
  */
 export function IdentityBlock({ label, aria }: IdentityBlockProps) {
   return (
     <section aria-label={label} className="border-t border-ink/10">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
+          <p
+            aria-hidden="true"
+            className="mb-6 flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-ink/45 uppercase sm:text-xs"
+          >
+            <span className="font-display text-base font-medium italic tracking-[0] text-ink/30 normal-case">
+              03
+            </span>
+            <span className="inline-block h-2 w-2 rotate-45 bg-ink/30" />
+          </p>
+        </Reveal>
+        <Reveal delay={80}>
           <a
             href="https://portfolio.aryariap.my.id"
             target="_blank"

@@ -80,7 +80,16 @@ export function Footer({ copy, clipboard, allLinksText }: FooterProps) {
           <span aria-hidden="true" className="text-ink/25">
             ·
           </span>
-          <span className="text-sm text-ink/50">
+          <span className="inline-flex items-center gap-1.5 text-sm text-ink/50">
+            <span
+              aria-hidden="true"
+              title={copy.liveLabel}
+              className="relative flex h-1.5 w-1.5"
+            >
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/50 [animation-duration:2.4s]" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-600" />
+            </span>
+            <span className="sr-only">{copy.liveLabel}: </span>
             <LocalTime /> WIB
           </span>
           <span aria-hidden="true" className="text-ink/25">
@@ -99,7 +108,7 @@ export function Footer({ copy, clipboard, allLinksText }: FooterProps) {
                   rel={me ? "me noopener noreferrer" : "noopener noreferrer"}
                   aria-label={label}
                   title={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-all duration-200 hover:-translate-y-0.5 hover:bg-base hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:translate-y-0"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-base hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:translate-y-0"
                 >
                   <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 </a>

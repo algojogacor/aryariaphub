@@ -138,6 +138,14 @@ export interface Copy {
     shareAria: string;
     copyAllAria: string;
     backToTopAria: string;
+    /** sr-only live label for the back-to-top progress ring (e.g. "12% down") */
+    scrollProgressAria: (percent: number) => string;
+    /** aria label for the per-card "copy deep link" button */
+    copyDeepLinkAria: (name: string) => string;
+    /** toast message after copying a deep link to a card */
+    deepLinkCopied: string;
+    /** small label on the LocalTime live dot */
+    liveLabel: string;
     updatedLabel: string;
     aria: {
       instagram: string;
@@ -251,6 +259,10 @@ export const copy: Record<Lang, Copy> = {
       shareAria: "Share this page",
       copyAllAria: "Copy all product links",
       backToTopAria: "Back to top",
+      scrollProgressAria: (percent) => `${percent}% down the page`,
+      copyDeepLinkAria: (name) => `Copy a link straight to ${name}`,
+      deepLinkCopied: "Card link copied",
+      liveLabel: "Live",
       updatedLabel: "Updated Aug 2026",
       aria: {
         instagram: "aryariap on Instagram",
@@ -362,6 +374,10 @@ export const copy: Record<Lang, Copy> = {
       shareAria: "Bagikan halaman ini",
       copyAllAria: "Salin semua tautan produk",
       backToTopAria: "Kembali ke atas",
+      scrollProgressAria: (percent) => `${percent}% turun halaman`,
+      copyDeepLinkAria: (name) => `Salin tautan langsung ke ${name}`,
+      deepLinkCopied: "Tautan kartu disalin",
+      liveLabel: "Langsung",
       updatedLabel: "Diperbarui Agu 2026",
       aria: {
         instagram: "aryariap di Instagram",

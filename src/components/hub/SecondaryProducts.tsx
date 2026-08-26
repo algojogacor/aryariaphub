@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ProductMeta } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 import { CopyButton } from "./CopyButton";
+import { DeepLinkButton } from "./DeepLinkButton";
 import type { LocalizedProduct } from "./FeaturedProducts";
 
 interface SecondaryProductsProps {
@@ -13,6 +14,8 @@ interface SecondaryProductsProps {
   visitAria: (name: string, domain: string) => string;
   copyAria: (name: string) => string;
   copiedMessage: string;
+  deepLinkAria: (name: string) => string;
+  deepLinkCopied: string;
 }
 
 /**
@@ -26,6 +29,8 @@ export function SecondaryProducts({
   visitAria,
   copyAria,
   copiedMessage,
+  deepLinkAria,
+  deepLinkCopied,
 }: SecondaryProductsProps) {
   return (
     <section aria-labelledby="secondary-heading" className="border-t border-ink/10">
@@ -36,6 +41,12 @@ export function SecondaryProducts({
               id="secondary-heading"
               className="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-ink/45 uppercase sm:text-xs"
             >
+              <span
+                aria-hidden="true"
+                className="font-display text-base font-medium italic tracking-[0] text-ink/30 normal-case"
+              >
+                02
+              </span>
               <span
                 aria-hidden="true"
                 className="inline-block h-2 w-2 rotate-45 bg-ink/30"
@@ -68,7 +79,7 @@ export function SecondaryProducts({
                     {product.desc}
                   </p>
 
-                  <span className="flex shrink-0 flex-wrap items-center justify-end gap-3 sm:flex-col sm:items-end sm:gap-2">
+                  <span className="flex shrink-0 flex-wrap items-center justify-end gap-2 sm:flex-col sm:items-end sm:gap-2">
                     <span className="rounded-lg border border-ink/10 bg-surface px-2.5 py-1 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-ink/55 transition-colors duration-200 group-hover:border-ink/20 group-hover:text-ink/75">
                       {product.tags}
                     </span>
@@ -84,12 +95,20 @@ export function SecondaryProducts({
                       />
                     </span>
                     {/* Sits above the stretched anchor: a positioned sibling,
-                        never a button nested inside a link */}
-                    <CopyButton
-                      value={product.url}
-                      ariaLabel={copyAria(product.name)}
-                      successMessage={copiedMessage}
-                    />
+                        never a button nested inside a link. Two siblings:
+                        deep-link copy + URL copy. */}
+                    <span className="flex items-center gap-2">
+                      <DeepLinkButton
+                        anchorId={product.id}
+                        ariaLabel={deepLinkAria(product.name)}
+                        successMessage={deepLinkCopied}
+                      />
+                      <CopyButton
+                        value={product.url}
+                        ariaLabel={copyAria(product.name)}
+                        successMessage={copiedMessage}
+                      />
+                    </span>
                   </span>
 
                   {/* Stretched link: whole row navigates, new tab */}

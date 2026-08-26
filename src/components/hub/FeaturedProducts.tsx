@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ProductMeta } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 import { CopyButton } from "./CopyButton";
+import { DeepLinkButton } from "./DeepLinkButton";
 import { ProductGlyph } from "./ProductGlyph";
 
 export interface LocalizedProduct extends ProductMeta {
@@ -16,6 +17,10 @@ interface FeaturedProductCardProps {
   visitAria: string;
   copyAria: string;
   copiedMessage: string;
+  /** aria label for the deep-link copy button */
+  deepLinkAria: string;
+  /** toast after a deep-link copy */
+  deepLinkCopied: string;
   statusBadge: string;
   statLabels: { platform: string; audience: string; cost: string };
   variant?: "tall" | "wide";
@@ -47,6 +52,8 @@ function FeaturedProductCard({
   visitAria,
   copyAria,
   copiedMessage,
+  deepLinkAria,
+  deepLinkCopied,
   statusBadge,
   statLabels,
   variant = "tall",
@@ -117,13 +124,20 @@ function FeaturedProductCard({
   );
 
   const actionRow = (
-    <div className="flex items-center justify-between gap-4">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
       {linkRow}
-      <CopyButton
-        value={product.url}
-        ariaLabel={copyAria}
-        successMessage={copiedMessage}
-      />
+      <span className="flex items-center gap-2">
+        <DeepLinkButton
+          anchorId={product.id}
+          ariaLabel={deepLinkAria}
+          successMessage={deepLinkCopied}
+        />
+        <CopyButton
+          value={product.url}
+          ariaLabel={copyAria}
+          successMessage={copiedMessage}
+        />
+      </span>
     </div>
   );
 
@@ -185,6 +199,8 @@ interface FeaturedProductsProps {
   visitAria: (name: string, domain: string) => string;
   copyAria: (name: string) => string;
   copiedMessage: string;
+  deepLinkAria: (name: string) => string;
+  deepLinkCopied: string;
   statusBadge: string;
   statLabels: { platform: string; audience: string; cost: string };
 }
@@ -194,6 +210,10 @@ interface FeaturedProductsProps {
  * - ForUnair takes the wide left column
  * - KontrakPaham sits narrower, pushed lower
  * - GriyaLapor runs full width as a horizontal card
+ *
+ * The grid carries the `hub-grid-feature` hook so the
+ * hover-neighborhood :has() rule can dim sibling cards when one is
+ * the focused subject.
  */
 export function FeaturedProducts({
   products,
@@ -202,6 +222,8 @@ export function FeaturedProducts({
   visitAria,
   copyAria,
   copiedMessage,
+  deepLinkAria,
+  deepLinkCopied,
   statusBadge,
   statLabels,
 }: FeaturedProductsProps) {
@@ -217,6 +239,12 @@ export function FeaturedProducts({
                 id="featured-heading"
                 className="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-action uppercase sm:text-xs"
               >
+                <span
+                  aria-hidden="true"
+                  className="font-display text-base font-medium italic tracking-[0] text-ink/30 normal-case"
+                >
+                  01
+                </span>
                 <span
                   aria-hidden="true"
                   className="inline-block h-2 w-2 rotate-45 bg-action"
@@ -240,13 +268,15 @@ export function FeaturedProducts({
           </div>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-12 md:gap-7">
+        <div className="hub-grid-feature grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-7">
           <Reveal className="md:col-span-7">
             <FeaturedProductCard
               product={forUnair}
               visitAria={visitAria(forUnair.name, forUnair.domain)}
               copyAria={copyAria(forUnair.name)}
               copiedMessage={copiedMessage}
+              deepLinkAria={deepLinkAria(forUnair.name)}
+              deepLinkCopied={deepLinkCopied}
               statusBadge={statusBadge}
               statLabels={statLabels}
             />
@@ -258,6 +288,8 @@ export function FeaturedProducts({
               visitAria={visitAria(kontrakPaham.name, kontrakPaham.domain)}
               copyAria={copyAria(kontrakPaham.name)}
               copiedMessage={copiedMessage}
+              deepLinkAria={deepLinkAria(kontrakPaham.name)}
+              deepLinkCopied={deepLinkCopied}
               statusBadge={statusBadge}
               statLabels={statLabels}
             />
@@ -269,6 +301,8 @@ export function FeaturedProducts({
               visitAria={visitAria(griyaLapor.name, griyaLapor.domain)}
               copyAria={copyAria(griyaLapor.name)}
               copiedMessage={copiedMessage}
+              deepLinkAria={deepLinkAria(griyaLapor.name)}
+              deepLinkCopied={deepLinkCopied}
               statusBadge={statusBadge}
               statLabels={statLabels}
               variant="wide"

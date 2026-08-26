@@ -1,0 +1,201 @@
+     1→286 /home/z/my-project/worklog.md
+     2→- Print stylesheet in globals.css: hides grain/toggle/toast/buttons, forces reveals visible, flattens card shadows, break-inside avoid, links inherit ink — the hub prints as a plain paper directory.
+     3→- i18n: added shortcutsLabel + shortcutAria strings (EN/ID). Full copy re-audit: zero em dashes, zero banned words (EN+ID), no forced triplets.
+     4→
+     5→Verification (agent-browser + VLM):
+     6→- Fresh browser session after changes: zero page errors, clean console (mid-edit HMR errors were stale artifacts, confirmed by close/reopen).
+     7→- Anchor jumps: #forunair and #vpn land at cardTop=70px, clear of the toggle (bottom 58px); URL hash updates; reveals complete after jump (opacity 1).
+     8→- Glyphs: distinct Lucide SVGs render in all 3 featured cards (verified icon children counts differ), colored per accent.
+     9→- View transition: startViewTransition fires on toggle (instrumented check), copy switches to ID ("Lompat ke"), lang attr updates.
+    10→- Clock: footer shows "15:21"→"15:23" matching `TZ=Asia/Jakarta date` exactly; format regex passes.
+    11→- Static assets: /og-image.png HTTP 200 (546KB image/png), /sitemap.xml 200, /robots.txt 200.
+    12→- Compiled CSS contains: 1 print media block, .u-grow rules, ::view-transition rules.
+    13→- Mobile 375x812 full scroll: overflow 0, zero offending elements, all reveals complete, shortcuts row wraps cleanly (nav width 335px), VLM confirms no crowding.
+    14→- VLM review of hero + cards: shortcuts row wraps cleanly on mobile, glyph badges correctly identified (graduation cap, scales, receipt), no overlap or clipping, visual hierarchy intact.
+    15→- Lint passes; dev log clean.
+    16→
+    17→Stage Summary:
+    18→- Stage 3 complete: product glyph badges, hero quick-jump anchors, view-transition language switching, live WIB clock, OG share image + twitter card, robots + sitemap, print stylesheet, u-grow underlines.
+    19→- Current status: stable, zero known bugs; all original brief constraints hold (one h1, asymmetrical layout, no persistent UI beyond the toggle, copy rules clean).
+    20→- Unresolved/risks: (a) metadataBase/sitemap/robots assume https://aryariap.my.id — owner must adjust if the hub lives on another domain; (b) WhatsApp number still the owner's placeholder; (c) OG image text is baked (regenerate via the same screenshot method if product names change).
+    21→- Priority recommendations for next round: (1) dynamic OG image via next/og instead of the static PNG if the owner wants it code-generated, (2) subtle per-card favicon fetch could add real product logos if the products expose them (needs owner consent), (3) consider minifying/optimizing og-image.png (546KB) with sharp for faster previews, (4) audit focus-visible order across all interactive elements once more with a real keyboard pass.
+    22→
+    23→---
+    24→Task ID: 4
+    25→Agent: webDevReview (cron 337769)
+    26→Task: Periodic review round. Baseline QA, then implement stage-3 recommendations: OG image optimization (sharp), full keyboard navigation audit, plus styling enrichment (accent bars, status badge, eyebrow markers) and their verification.
+    27→
+    28→Work Log:
+    29→- Baseline QA: HTTP 200, zero errors, mobile overflow 0, all reveals complete, 4 shortcut links + 7 buttons + clock + OG meta all intact.
+    30→- OPTIMIZATION og-image.png 534KB → 114KB (78.6% smaller): snapped near-white pixels to pure white and near-black to pure black (reduces unique colors dominated by grain noise), then sharp palette PNG (quality 50, compressionLevel 9, effort 10). VLM side-by-side comparison verdict: text equally crisp, grain + palette preserved, no banding/artifacts, acceptable replacement. Verified serving: HTTP 200, 116254 bytes, dimensions 1200x630 unchanged.
+    31→- KEYBOARD AUDIT: enumerated DOM focus order (23 stops: skip link → EN/ID toggle → main → 4 shortcuts → per-card [copy button + stretched link] → portfolio → 5 socials → copy-email). Then simulated sequential focus across all 22 interactive stops: every stop shows a solid ≥2px focus outline and every element carries a non-empty accessible label. No focus traps, no skipped landmarks. main carries tabIndex -1 so the skip link lands focus properly.
+    32→- STYLING accent bars: each featured card now has a 4px top bar in its accent tone (terracotta/blue), resting at scale-x 0.18 and growing to full width on hover (0.5s ease-out, origin-left). Cards gained overflow-hidden so the bar clips to the rounded corners. NOTE: the group-hover rule compiles inside @media (hover: hover) — headless Chrome reports no hover capability so the animation cannot be exercised in this environment, but the rule is verified present in compiled CSS and the resting bar renders (112px wide, 4px tall). Works on real devices.
+    33→- STYLING eyebrow markers: featured section label gets a small rotated-45° diamond in terracotta; secondary section gets the same marker in muted ink. Section header row is now flex with the sub-line left and the status line right.
+    34→- STYLING hero note card: subtle 1px hairline (bg-ink/15) inset at the card top, right-6 left-6 — verified in DOM (1px, 15% ink, 1px from card top) and confirmed visually via a 3x zoom screenshot; deliberately subtle at 1x.
+    35→- NEW status indicator: "Live and maintained / Aktif dan terawat" line in the featured section header with a small pulsing emerald dot (animate-ping at 2.4s, slow and calm), duplicated as sr-only text inside each featured card so screen readers hear the status per product. Copy is factual (these products are running).
+    36→- Lint passes after all changes.
+    37→
+    38→Verification (agent-browser + VLM):
+    39→- Fresh session: zero page errors, clean console.
+    40→- Accent bars: 3 bars render (one per featured card), resting scale 0.18 1 (Tailwind v4 uses the `scale` property, not transform: matrix).
+    41→- Status: "Live and maintained" visible in header; tag pills show the tiny emerald dot; sr-only status confirmed inside #forunair.
+    42→- Eyebrow diamonds render on both sections (VLM confirmed the featured one).
+    43→- VLM review: diamond marker, live status + green dot, per-card top accent bars (terracotta/blue), tag-pill dots all confirmed; no crowding or misalignment.
+    44→- Mobile 375x812 full scroll: overflow 0, zero offenders, all reveals complete.
+    45→- Copy audit: zero em dashes, zero banned words. Structure invariants: 1 h1, 3 h2.
+    46→
+    47→Stage Summary:
+    48→- Stage 4 complete: OG image 78.6% smaller (VLM-verified fidelity), keyboard navigation fully audited (22 stops, all labeled, all focus-visible), accent bars + eyebrow diamonds + hairline detail + live status badge added.
+    49→- Current status: stable, zero known bugs; all brief constraints hold.
+    50→- Unresolved/risks: (a) group-hover accent-bar animation cannot be triggered in the headless QA env (no hover capability media match) — rule verified in compiled CSS, resting state verified in DOM; (b) metadataBase/sitemap still assume aryariap.my.id; (c) WhatsApp placeholder remains by design.
+    51→- Priority recommendations for next round: (1) end-to-end keyboard screenshot pass with visual focus ring captures (already functionally verified), (2) consider next/og dynamic image route if products change often, (3) optional subtle idle grain animation in hero (must respect reduced-motion), (4) Lighthouse-style performance snapshot via agent-browser vitals to record a baseline.
+    52→
+    53→---
+    54→Task ID: 5
+    55→Agent: webDevReview (cron 337769)
+    56→Task: Periodic review round. Baseline QA + performance snapshot, then implement the stage-4 recommendations (favicon/icon set, keyboard polish) plus new features (quick-finder palette, shareable ?lang= URL) and another styling detail pass.
+    57→
+    58→Work Log:
+    59→- Baseline QA: HTTP 200, zero page errors, clean console, 1 h1 / 3 h2, 10 external links all noopener+noreferrer, 375px overflow 0. Found one real gap: /favicon.ico 404, no icon links, no manifest (blank tab icon).
+    60→- Perf baseline recorded (dev mode, `agent-browser vitals`): TTFB 48.9ms, FCP 504ms, LCP 504ms on the h1 wordmark, CLS 0, hydration 87.9ms / 103 components.
+    61→- NEW FEATURE quick finder (`QuickFind.tsx`): transient command palette summoned by Ctrl K, Cmd K, "/", or the hero chip. Six rows (4 products + portfolio + email), substring filter, ArrowUp/Down/Home/End navigation with wrap, Enter runs the row (window.open with noopener for "open" rows; clipboard copy + toast for the email row), Escape/backdrop mousedown closes, Tab loops inside the dialog, body scroll locked while open, focus restored to the pre-open element on close. Rows stay real anchors/buttons so middle-click works; highlighted row carries aria-current; dialog has role=dialog + aria-modal. Renders nothing until summoned: the language toggle remains the only persistent UI.
+    62→- NEW FEATURE hero keyboard hint (`PaletteHint.tsx`): kbd chip right of the "Jump to" label, dispatches the palette-open CustomEvent; SSR-neutral "Ctrl K" swaps to the Mac glyph after mount via direct textContent write (LocalTime pattern); hidden below sm (no keyboard on phones), verified display:none at 375px.
+    63→- NEW FEATURE shareable language links: page.tsx reads ?lang=en|id once after hydration (param wins, persisted through the store) and keeps the address bar in sync via history.replaceState whenever the visitor actively toggles (skip-first-render ref, so untouched visits keep clean URLs). Verified: ?lang=id renders full Indonesian (html lang, hero, toggle state, palette strings "Cari cepat"); toggling swaps the param to ?lang=en.
+    64→- NEW FEATURE icon set + manifest: extracted the real self-hosted Fraunces latin woff2 from the dev server's compiled CSS, inlined it base64 into a one-off HTML (4 layout variants via hash: any / maskable / apple / fav), screenshotted at exact sizes, optimized with sharp (palette PNG, lanczos resizes). Shipped: icon-512 (1.3KB), icon-192 (0.9KB), icon-maskable-512 (1.3KB, content inside the maskable safe zone), apple-touch-icon 180, favicon-32, favicon-16 (0.2KB). Added public/manifest.webmanifest (name aryariap, base bg + theme #FAFAF7, any + maskable icons) and wired metadata: icons.icon/apple, manifest, appleWebApp. All 7 assets serve HTTP 200; head carries all link tags. VLM check on the 512: proper Fraunces "a." with terracotta dot, centered, no artifacts.
+    65→- REFACTOR shared clipboard: copyText moved to `src/lib/clipboard.ts`, consumed by CopyButton and QuickFind (single implementation of the Clipboard API + execCommand fallback).
+    66→- STYLING POLISH: toast lifetime bar (2.4s scaleX drain matching the host timeout, hidden under reduced motion + print); language-toggle buttons get active:scale-95 press; footer social icons lift -0.5px on hover (translate, not just color); copy buttons nudge -1px on hover; featured + secondary card accent dashes now extend on hover (w-9 -> w-14 / w-7 -> w-11) and index numerals darken, both 500ms ease-out.
+    67→- ACCESSIBILITY: blanket prefers-reduced-motion rule (animation-duration 0.01ms, iteration-count 1, transition-duration 0.01ms on *) added on top of the existing specific overrides: this also freezes the always-running emerald status dots (previously pinged forever under reduced motion; verified computed style 1e-05s / 1). Palette + backdrop settle instantly under reduced motion; palette animates with hub-palette-in otherwise (verified both directions).
+    68→- Print stylesheet extended with [role=dialog] hide.
+    69→- TOOLING NOTE (dev-env quirk, not a product bug): after a multi-part globals.css edit, Turbopack served a stale CSS chunk missing the newest section (palette rules) while later sections were present; a trailing-comment nudge forced a clean recompile and everything compiled (the earlier "missing" 0.01ms / [role=dialog] hits were search artifacts: Lightning minifies to ".01ms" and quotes attribute selectors). Also agent-browser `press` does not drive character input into focused fields; `keyboard type` does (matters for palette filter tests).
+    70→- i18n: added hero.kbdAria + palette.{label, placeholder, openHint, copyHint, portfolioRow, emailRow, empty, escKey} in EN + ID. Copy audit: zero em dashes, zero banned words, no fabricated data.
+    71→
+    72→Verification (agent-browser + VLM):
+    73→- Fresh session: zero page errors, clean console (React devtools info + HMR only), 1 h1 / 3 h2 / 0 unsafe external links / 7 reveal elements all reaching opacity 1 at page bottom, 375px overflow 0 with zero offending elements.
+    74→- Palette interactions all verified: Ctrl+K toggle, "/" open, chip click open, filter ("vpn" -> 1 row, "kontrak" -> 1 row), ArrowDown x2 highlights row 3 with bg-surface, End reaches Email row, Enter opens https://unair.aryariap.my.id (stubbed window.open) and closes, End+Enter copies hello@aryariap.my.id (stubbed clipboard) with "Email address copied" toast, backdrop mousedown closes, Escape closes, body overflow hidden/'' around open/close.
+    75→- Language: ?lang=id full-ID render; toggle to EN flips URL to ?lang=en; localStorage persistence unchanged.
+    76→- Icons/manifest: all assets 200, head links present, VLM passed on icon + palette + hero + toast + desktop/mobile full-page reviews (no overlap, no clipping, no regressions).
+    77→- Lint passes; dev log clean (200s only).
+    78→
+    79→Stage Summary:
+    80→- Stage 5 complete: quick-finder command palette (keyboard highway to every product), shareable ?lang= URLs, complete favicon/icon/manifest set with real Fraunces lockup, toast lifetime bar, hover micro-polish on cards/footer/toggle, blanket reduced-motion coverage (status dots now freeze).
+    81→- Current status: stable, zero known bugs; every original brief constraint holds (one persistent UI element, asymmetrical layout, no em dashes, no banned words, mobile-first 375px, light palette).
+    82→- Unresolved/risks: (a) metadataBase/sitemap/robots/manifest still assume https://aryariap.my.id, owner must adjust if the hub lives elsewhere; (b) WhatsApp number remains the owner's placeholder by design; (c) palette "open" rows rely on window.open under Enter: popup blockers honor the keyboard activation, but if a strict blocker interferes the rows remain clickable anchors; (d) icons are baked PNGs: regenerate via the same HTML+screenshot method if the wordmark changes.
+    83→- Priority recommendations for next round: (1) owner-facing checklist doc for replacing placeholder WhatsApp number + production domain in metadataBase/sitemap/robots/manifest; (2) consider caching the palette open state per session for repeat visitors (currently always fresh); (3) optional: add QR-code per product for desk-to-phone handoff if the owner approves an external dependency or a tiny hand-rolled encoder; (4) production build smoke test on Vercel (dev-mode vitals recorded, prod numbers will differ).
+    84→
+    85→---
+    86→Task ID: 6
+    87→Agent: webDevReview (cron 337769)
+    88→Task: Periodic review round. Baseline QA, then fix the one real bug found (stale footer year) and add new features (share, copy-all-links, palette keyboard legend) plus styling/a11y refinements (forced-colors, footer diamond motif, glyph tilt, canonical + OG locale, 40px utility buttons).
+    89→
+    90→Work Log:
+    91→- Baseline QA (fresh session): HTTP 200, zero page errors, clean console, 1 h1 / 3 h2, 10 external links all noopener+noreferrer, 375px overflow 0 with zero offenders, all 7 reveals reach opacity 1, palette open/close cycle intact (6 rows), TTFB 56ms, clock 16:00 WIB correct.
+    92→- BUG FOUND AND FIXED: footer year was the hardcoded string "2025" while the current year is 2026. Removed `year` from i18n (EN+ID) and FooterProps; the footer now renders `new Date().getFullYear()` inside a `suppressHydrationWarning` span (server/client agree; year-boundary edge guarded). Verified rendering "2026" in EN and ID.
+    93→- NEW FEATURE share button (`ShareButton.tsx`): Web Share API first (`navigator.share({title, url})`, silent on user abort), clipboard-copy fallback with "Page link copied" toast where the API is missing. Headless has no navigator.share, so the fallback path was exercised end to end: clipboard stub received `http://localhost:3000/`, toast shown.
+    94→- NEW FEATURE copy-all-links: page.tsx builds a plain-text directory (aryariap + 4 products + portfolio, "Name: URL" lines) consumed by two entry points: a footer CopyButton (reuses the generic component, "All links copied" toast) and a new 7th palette row ("Copy all links" / "Salin semua tautan", kind copy). Verified both: footer click copied exactly 6 lines; palette filter "all" leaves 1 row, End+Enter copies and closes with toast.
+    95→- NEW FEATURE palette keyboard legend: bottom bar inside the palette with keycap chips (`.qf-kbd` class: 1px border + 2px bottom border, rounded, base bg) showing "↑↓ Move / ↵ Open / Esc Close" (ID: Pindah / Buka / Tutup). The redundant Esc chip in the palette header was removed; the previously dead `openHint`/`copyHint` i18n strings were replaced by the new `palette.hints{move,open,close}` shape.
+    96→- STYLING forced-colors support: `@media (forced-colors: active)` hides the grain texture, strips card shadows, and keeps decorative accents (card accent bars, kbd chips) visible via forced-color-adjust. Verified the media rule compiles into the served CSS (recursive CSSOM scan).
+    97→- STYLING footer diamond: the footer wordmark now carries the tiny terracotta rotate-45 diamond, echoing the section eyebrow markers (motif consistency).
+    98→- STYLING glyph tilt: product glyph tiles get `group-hover:-rotate-3` on card hover (hover-capable devices only), joining the existing lift.
+    99→- STYLING touch targets: CopyButton + ShareButton bumped from 36px to 40px (h-10 w-10), matching the social icon buttons; all footer interactive elements now uniform 40px.
+   100→- SEO metadata: `alternates.canonical: "/"` and `openGraph.locale: "en_US"` added; verified in head (`<link rel=canonical href=https://aryariap.my.id/>`, `og:locale`).
+   101→- i18n: added footer.shareAria/copyAllAria, clipboard.allCopied/pageCopied, palette.allLinksRow + hints (EN+ID). Full copy re-audit on rendered page: 0 em dashes, 0 en dashes, 0 banned words.
+   102→
+   103→Verification (agent-browser + VLM):
+   104→- Fresh session after all changes: zero page errors, clean console, lint passes, dev log 200s only.
+   105→- Footer: year 2026, diamond marker present, three utility buttons all 40x40 with aria-label + title, socials unchanged.
+   106→- Share fallback: copies current URL + "Page link copied" toast. Copy-all: exact 6-line directory + "All links copied" toast. Copy email: unchanged.
+   107→- Palette: 7 rows, filter works, keyboard legend renders EN + ID, Esc chip removed from header, Tab loop unaffected (legend has no focusable elements), open/close and body-scroll lock intact.
+   108→- Language: ID mode shows all new strings ("Bagikan halaman ini", "Salin semua tautan produk", "↑↓ Pindah / ↵ Buka / Esc Tutup"); ?lang= URL sync unchanged.
+   109→- Mobile 375x812 full scroll: overflow 0, zero offenders, all 7 reveals reach opacity 1, footer buttons wrap cleanly.
+   110→- VLM reviews: footer mobile + footer desktop + palette open all pass (alignment, spacing, wrapping clean); featured cards verified fully rendered (glyph tiles, titles, descriptions, link rows).
+   111→- NOTE (test-env artifact, not a bug): full-page screenshots render mid-page cards at reveal-progress opacity because Playwright's virtual viewport breaks `animation-timeline: view()` progress. Viewport-sized screenshots and DOM checks confirm all cards render at opacity 1 (heights 446/382/200/156px) at both 900px and 2600px viewports.
+   112→
+   113→Stage Summary:
+   114→- Stage 6 complete: stale-year bug fixed (dynamic year), share button with Web Share + clipboard fallback, copy-all-links directory (footer button + palette row), palette keyboard legend, forced-colors support, footer diamond motif, glyph hover tilt, 40px uniform touch targets, canonical + OG locale.
+   115→- Current status: stable, zero known bugs; every original brief constraint holds (one persistent UI element, asymmetrical layout, no em dashes, no banned words, mobile-first 375px, light palette, no UI libraries).
+   116→- Unresolved/risks: (a) metadataBase/sitemap/robots/manifest still assume https://aryariap.my.id, owner must adjust if the hub lives elsewhere; (b) WhatsApp number remains the owner's placeholder by design; (c) navigator.share success/abort paths cannot be exercised in headless (fallback path verified; share-abort is a silent return by design); (d) full-page screenshot QA is unreliable for this site due to scroll-driven reveals, use viewport captures instead.
+   117→- Priority recommendations for next round: (1) owner pre-launch checklist (replace WhatsApp placeholder, confirm production domain in metadataBase/sitemap/robots/manifest, regenerate OG image if domain changes); (2) consider next/og dynamic OG route only if products change often (static PNG already optimized); (3) optional dark-mode variant remains out of scope per brief; (4) production Vercel build smoke test to record prod vitals against the dev-mode baseline.
+   118→
+   119→---
+   120→Task ID: 7
+   121→Agent: webDevReview (cron 337769)
+   122→Task: Periodic review round. Baseline QA (no bugs found), then new features (back-to-top button, PWA manifest shortcuts, hreflang alternates), styling polish (text-pretty/text-balance typography, aria-keyshortcuts), and one console-warning fix (data-scroll-behavior).
+   123→
+   124→Work Log:
+   125→- Baseline QA (fresh session): HTTP 200, zero page errors, clean console, 1 h1 / 4 article cards / 10 safe external links, footer year 2026 correct, 375px overflow 0, all 7 reveals reach opacity 1, palette 7 rows, clock 16:16 WIB correct. No bugs found, so the round focused on features + polish.
+   126→- NEW FEATURE back-to-top button (`BackToTop.tsx`): floating circular control that appears only after the visitor scrolls past the hero. Implementation: IntersectionObserver on an absolute sentinel at top-[80vh] (no scroll handler), classList-only show/hide (no React state, so language switches never reset it), `invisible opacity-0` resting state keeps it out of the tab order when hidden, transition on opacity+visibility+transform+color. On click: smooth scroll to top (instant under reduced motion) and focus moves to the h1 wordmark (h1 gained tabIndex=-1, no outline via focus:outline-none) so keyboard users land somewhere meaningful instead of a vanishing button. z-[45] (under toggle 50 / toast 60 / palette 80), hidden in print by the existing button rule. Verified: hidden at top (visibility hidden, opacity 0), visible after scrolling, click returns scrollY to 0 + focus lands on H1#hero-heading + button auto-hides again, ID mode aria "Kembali ke atas" swaps correctly, VLM confirms clean styling on desktop + mobile with no overlap or clipping.
+   127→- NEW FEATURE PWA manifest shortcuts: 4 same-origin shortcuts (ForUnair /?src=pwa#forunair, KontrakPaham, GriyaLapor, VPN aryariap) with factual descriptions; deep-link to the existing in-page card anchors so long-press on the installed app icon jumps straight to a product card. Same-origin URLs only (cross-origin shortcuts are filtered out by browsers, hence anchors instead of product domains). Verified serving HTTP 200 with the shortcuts array.
+   128→- NEW FEATURE hreflang alternates: metadata alternates.languages now emits `en -> /`, `id -> /?lang=id`, `x-default -> /` so search engines can discover the shareable Indonesian URL. Verified all three link[rel=alternate] tags in the served head.
+   129→- WARNING FIXED: Next.js dev warning "Detected scroll-behavior: smooth on <html>" resolved by adding `data-scroll-behavior="smooth"` to the html element; verified the warning no longer appears after a clean reload.
+   130→- STYLING typography: `text-pretty` on all product descriptions (featured tall + wide variants, secondary row) + hero lead + hero side note; `text-balance` on the featured section italic sub-line. Verified via computed styles (`text-wrap: pretty` / `balance` on the live elements).
+   131→- ACCESSIBILITY: palette hint chip now carries `aria-keyshortcuts="Control+K Meta+K /"` so assistive tech can announce the summon keys.
+   132→- i18n: added footer.backToTopAria (EN "Back to top" / ID "Kembali ke atas"). Full copy re-audit: 0 em dashes, 0 banned words.
+   133→
+   134→Verification (agent-browser + VLM):
+   135→- Fresh session after all changes: zero page errors, clean console (scroll-behavior warning gone), lint passes, dev log 200s only.
+   136→- Back-to-top: full lifecycle verified (hidden -> appears on scroll -> click scrolls to 0 + focus on h1 -> auto-hides), 375px no overflow with the button visible at bottom-right (rect right=355, inside viewport), VLM review passed on desktop + mobile captures.
+   137→- Manifest: shortcuts array served correctly; hreflang alternates present in head; text-pretty/balance applied per computed styles; aria-keyshortcuts present on the hint chip.
+   138→- Tab order at page start still correct (skip link -> EN toggle -> ID toggle); palette regression pass (7 rows, 3 legend chips); mobile full-scroll pass (overflow 0, all reveals complete, 0 banned words, 0 em dashes).
+   139→
+   140→Stage Summary:
+   141→- Stage 7 complete: back-to-top button with focus management, PWA manifest shortcuts to product anchors, hreflang alternates for the Indonesian URL, typographic rag control (pretty/balance), aria-keyshortcuts on the palette hint, scroll-behavior data attribute warning fixed.
+   142→- Current status: stable, zero known bugs; every original brief constraint holds (one persistent UI element: the floating back-to-top appears only transiently after scrolling, like the toast; asymmetrical layout; no em dashes; no banned words; mobile-first 375px; light palette; no UI libraries).
+   143→- Unresolved/risks: (a) metadataBase/sitemap/robots/manifest still assume https://aryariap.my.id, owner must adjust if the hub lives elsewhere; (b) WhatsApp number remains the owner's placeholder by design; (c) PWA shortcut deep links depend on the browser honoring the manifest (Chrome/Edge do; Safari ignores manifest shortcuts); (d) full-page screenshot QA remains unreliable for this site (scroll-driven reveals), use viewport captures.
+   144→- Priority recommendations for next round: (1) owner pre-launch checklist remains the top item (WhatsApp placeholder + production domain across metadataBase/sitemap/robots/manifest + OG image regeneration if the domain changes); (2) consider a dynamic next/og route only if product names change often; (3) optional: subtle idle grain animation in hero if a perf check passes (constant-compositor transform steps, must respect reduced motion); (4) record production vitals on Vercel after the first deploy to compare with the dev-mode baseline.
+   145→
+   146→---
+   147→Task ID: 8
+   148→Agent: webDevReview (cron 337769)
+   149→Task: Periodic review round. Baseline QA (no bugs found), then implement stage-7 recommendation #3 plus related polish: idle hero grain drift (perf-measured), :target card arrival pulse (PWA shortcut / hash destination feedback), locale-aware document.title, rel="me" identity links, palette input quality attrs.
+   150→
+   151→Work Log:
+   152→- Baseline QA (fresh session): HTTP 200, zero page errors, clean console, 1 h1 / 4 cards / 10 safe external links, year 2026, 375px overflow 0, all 7 reveals complete, palette 7 rows, back-to-top lifecycle intact (appears on scroll, click -> scrollY 0 + focus on h1 + auto-hide). No bugs found, so the round focused on features + polish.
+   153→- NEW FEATURE idle grain drift (stage-7 rec #3): hero grain now slowly drifts like film grain. Implementation: .grain oversized to 200% (top/left -50%) so the max ±10% translate never exposes bare edges (worst-case edge at -70%/130%); feTurbulence baseFrequency scaled 0.72 -> 1.44 to keep the visible grain size identical to the previous snug fit; translate-only keyframes (hub-grain-shift, 11 stops) run 9s steps(10) infinite, gated inside @media (prefers-reduced-motion: no-preference) with will-change: transform. Perf verified with interleaved rAF probes in software-rendered headless Chrome: 60 FPS with animation vs 61 FPS without (earlier cold-start readings of 35-47 FPS were warm-up noise; first design at 300% oversize was shrunk to 200% to halve the blended surface before measuring). Reduced motion: animation never applies (media gate) + blanket rule as second net; static oversize keeps texture identical.
+   154→- NEW FEATURE :target arrival pulse: landing on a product card via hash (hero shortcuts, PWA manifest shortcuts, shared #links) briefly rings the card in brand terracotta (box-shadow 3px 0.4 -> 0 alpha, 1.6s ease-out, 0.35s delay, fill backwards so hover shadows work after it ends). Verified: #forunair arrival applies the animation (matches :target, correct name/delay/fill), box-shadow returns to none after completion. Under reduced motion the blanket rule collapses it instantly. Pure CSS, no JS.
+   155→- NEW FEATURE locale-aware document.title: tab title now follows the language toggle (EN "aryariap - products by one person" / ID "aryariap - produk karya satu orang") via the existing html-lang sync effect. Verified both directions. Static metadata title (server-rendered, crawlers) unchanged in EN.
+   156→- NEW FEATURE rel="me" identity links: the three profile socials (Instagram, LinkedIn, GitHub) now carry rel="me noopener noreferrer" (IndieWeb/indieauth identity consolidation); WhatsApp + email keep plain noopener noreferrer. Verified in DOM.
+   157→- POLISH palette input quality: autoComplete="off", spellCheck={false}, enterKeyHint="go" on the filter field (no browser suggestion popups, mobile Enter key reads "go"). Verified all three attributes render.
+   158→- i18n: added metaTitle (EN/ID). Copy audit on rendered page: 0 em dashes, 0 banned words.
+   159→
+   160→Verification (agent-browser + VLM):
+   161→- Fresh session after all changes: zero page errors, clean console, lint passes, dev log 200s only.
+   162→- Grain: computed 2880px width at 1440 viewport (2x), animation hub-grain-shift 9s steps(10) infinite applied; the rule confirmed inside the no-preference media query; VLM review of the hero passed (subtle, even, no bare patches or seams, text fully legible, no defects).
+   163→- :target pulse: verified applied on #forunair with correct delay/fill; shadow gone after completion; scrollY 866 lands at the card.
+   164→- Title sync: EN -> ID -> EN swaps document.title correctly alongside html lang.
+   165→- Mobile 375x812 full scroll: overflowX 0 (the oversized grain is clipped by the hero's overflow-hidden; the two getBoundingClientRect "offenders" are the grain svg+rect, geometrically outside but not scrollable — false positive), all 7 reveals complete, 0 em dashes, 0 banned words.
+   166→- Regression: palette 7 rows, back-to-top full lifecycle, tab order, copy buttons untouched.
+   167→
+   168→Stage Summary:
+   169→- Stage 8 complete: idle film-grain drift (perf-verified ~free, reduced-motion safe), hash-arrival pulse on product cards, locale-aware tab title, rel="me" profile links, palette input quality attributes.
+   170→- Current status: stable, zero known bugs; all brief constraints hold (grain is decorative texture, not UI; one persistent UI element remains the language toggle; asymmetrical layout; no em dashes; no banned words; mobile-first 375px; light palette; no UI libraries).
+   171→- Unresolved/risks: (a) metadataBase/sitemap/robots/manifest still assume https://aryariap.my.id (owner to confirm); (b) WhatsApp placeholder remains by design; (c) grain drift measured in software rendering only — real-GPU devices will be cheaper still; (d) getBoundingClientRect-based overflow probes now report the clipped grain as a false positive, use scrollWidth vs clientWidth as the source of truth.
+   172→- Priority recommendations for next round: (1) owner pre-launch checklist still pending (WhatsApp number + production domain across metadataBase/sitemap/robots/manifest + OG image regeneration if domain changes); (2) production Vercel deploy + vitals comparison against dev baseline; (3) optional: per-product QR codes if the owner approves; (4) consider a static "last updated" line driven by a single i18n constant the owner can bump (avoids fabricated dates).
+   173→
+   174→---
+   175→Task ID: 9
+   176→Agent: webDevReview (cron 337769)
+   177→Task: Periodic review round. Baseline QA (no bugs found), then new features: factual stat rows on featured product cards (bilingual), footer "Updated" line (stage-8 rec #4), phone-only quick-action bar (MobileCta), plus housekeeping (removed stray scaffold logo.svg).
+   178→
+   179→Work Log:
+   180→- Baseline QA (fresh session): HTTP 200, zero page errors, clean console, 1 h1 / 4 cards / 10 safe external links, year 2026, grain drift animating, 375px overflow 0, all 7 reveals complete, palette 7 rows, back-to-top lifecycle intact, :target pulse applied and completes (needed 1.6s + 0.35s delay + margin; earlier re-check at 1.5s total was mid-animation, not a bug).
+   181→- HOUSEKEEPING: removed public/logo.svg, a stray Z.ai scaffold asset never referenced by the site (not aryariap branding); public/ now contains only real assets.
+   182→- NEW FEATURE stat rows on featured cards: each featured card now shows three factual key/value lines (Platform / For / Cost) above the link row, hairline-top-separated (dl with flex-wrap, tiny caps labels 0.6rem + semibold values). Values live in i18n (featured.stats per product, EN + ID: "UNAIR students/Mahasiswa UNAIR", "Free/Gratis", "Free to start/Gratis untuk mulai"...) with labels from featured.statLabels (For/Untuk, Cost/Biaya); ProductMeta deliberately stays language-free. VPN secondary row intentionally gets no stats (keeps the secondary tier lighter). Verified: all 3 featured cards render 1 dl each, VPN 0; ID mode shows fully Indonesian values + labels; VLM review passed on wide/tall/mobile captures (alignment clean, labels tiny caps, values semibold, mobile wraps gracefully).
+   183→- NEW FEATURE footer "Updated" line (stage-8 rec #4): footer meta row gains "Updated Aug 2026 / Diperbarui Agu 2026" (single i18n constant the owner bumps; factual: the month this content was actually produced). Verified in EN + ID.
+   184→- NEW FEATURE MobileCta bar (phone-only, below sm): fixed bottom quick-action bar appearing after the hero scrolls away (same IO-sentinel + classList pattern as back-to-top). Contains one primary terracotta pill jumping to the first product card (#forunair, triggers the :target pulse) and a search icon button dispatching the palette-open event. Hidden at top, slides in after the hero, print-hidden via .mobile-cta rule, hidden sm+ (desktop keeps back-to-top).
+   185→- Z-LAYER REORG (phones vs desktop): BackToTop is now sm-only (hidden on phones, sm:flex on larger); on phones the MobileCta bar replaces it so the two bottom-right controls never collide. Toast container raised to bottom-24 on mobile (sm:bottom-8) so toasts clear the 66px CTA bar. Desktop unchanged (btt flex, cta display:none verified).
+   186→- Verified MobileCta: hidden at page top (visibility hidden), visible after scroll (bar rect 16,730 343x66), search button opens palette (JS click + event spy + physical mouse click at coordinates all confirmed), primary jump lands hash #forunair with :target applied and card top 96px (clear of the toggle).
+   187→- TOOLING NOTE (not a product bug): agent-browser `find role button click` refuses the fixed-position CTA search button with a false "covered by div.mx-auto inside main#main" actionability error, while elementFromPoint at every probe point returns the button (or its child icon) and both JS clicks and physical mouse events at its coordinates work. Playwright actionability heuristic quirk with the located-marker + fixed elements; feature verified working via two independent methods.
+   188→- i18n: added featured.stats (3 products, EN+ID), featured.statLabels, footer.updatedLabel. Copy audit: 0 em dashes, 0 banned words.
+   189→
+   190→Verification (agent-browser + VLM):
+   191→- Fresh session after all changes: zero page errors, clean console, lint passes, dev log 200s only.
+   192→- Stats: 3/3 featured cards with localized stat rows, VPN none, ID values swap with the toggle.
+   193→- MobileCta + BackToTop layering: phones show the bar (BackToTop display:none), desktop shows BackToTop (bar display:none), toast clears both.
+   194→- Full battery: palette 7 rows, copy-button flow (clipboard stub + toast), back-to-top lifecycle, :target pulse, 375px overflow 0, all reveals complete, copy audit clean.
+   195→- VLM stat-row review: PASS (alignment, typography hierarchy, mobile wrapping all clean).
+   196→
+   197→Stage Summary:
+   198→- Stage 9 complete: factual bilingual stat rows on featured cards, footer Updated line, phone-only quick-action bar with palette summon + product jump, bottom-zone layering fix, stray scaffold asset removed.
+   199→- Current status: stable, zero known bugs; all brief constraints hold (stats are factual product properties, not fabricated metrics; one persistent UI element remains the toggle; asymmetrical layout; no em dashes; no banned words; mobile-first 375px; light palette; no UI libraries).
+   200→- Unresolved/risks: (a) metadataBase/sitemap/robots/manifest still assume https://aryariap.my.id (owner to confirm); (b) WhatsApp placeholder remains by design; (c) stat values are maintained by hand in i18n: if a product pricing/platform changes, the owner must update featured.stats; (d) agent-browser find-click actionability quirk on fixed elements (use JS/mouse-coordinate clicks in QA).
+   201→- Priority recommendations for next round: (1) owner pre-launch checklist still pending (WhatsApp number + production domain across metadataBase/sitemap/robots/manifest + OG image regeneration if domain changes + bump updatedLabel when content changes); (2) production Vercel deploy + vitals comparison; (3) optional: per-product QR codes if the owner approves; (4) the hub is feature-complete for its purpose: future rounds could focus on owner hand-off docs and small copy tuning rather than new features.

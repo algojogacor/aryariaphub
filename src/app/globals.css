@@ -225,6 +225,34 @@ article:target {
 }
 
 /* ------------------------------------------------------------------
+   Hover-neighborhood dim: when one featured card is hovered, the
+   others step back so the focused card reads as the subject. Pure
+   CSS via :has() — older browsers without :has() support just show
+   the regular hover lift, no dim.
+------------------------------------------------------------------- */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hub-grid-feature:has(.card-lift:hover) .card-lift:not(:hover) {
+    opacity: 0.55;
+    transform: scale(0.985);
+    transition:
+      opacity 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Back-to-top progress ring dash transition (no-preference only so
+   reduced-motion users get instant updates, not animated ones).
+------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hub-btt-ring {
+    transition: stroke-dashoffset 0.18s linear;
+  }
+}
+
+/* ------------------------------------------------------------------
    Toast entrance
 ------------------------------------------------------------------- */
 

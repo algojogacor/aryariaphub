@@ -170,6 +170,8 @@ export default function Home() {
           visitAria={t.featured.visitAria}
           copyAria={t.clipboard.copyAria}
           copiedMessage={t.clipboard.copied}
+          deepLinkAria={t.footer.copyDeepLinkAria}
+          deepLinkCopied={t.footer.deepLinkCopied}
           statusBadge={t.featured.statusBadge}
           statLabels={t.featured.statLabels}
         />
@@ -181,6 +183,8 @@ export default function Home() {
           visitAria={t.secondary.visitAria}
           copyAria={t.clipboard.copyAria}
           copiedMessage={t.clipboard.copied}
+          deepLinkAria={t.footer.copyDeepLinkAria}
+          deepLinkCopied={t.footer.deepLinkCopied}
         />
 
         <IdentityBlock label={t.identity.label} aria={t.identity.aria} />
@@ -191,7 +195,10 @@ export default function Home() {
       <ToastHost />
 
       {/* Appears after the hero scrolls away; takes you back to the wordmark */}
-      <BackToTop ariaLabel={t.footer.backToTopAria} />
+      <BackToTop
+        ariaLabel={t.footer.backToTopAria}
+        progressAria={t.footer.scrollProgressAria}
+      />
 
       {/* Phone-only quick actions: jump to the first product, or search */}
       <MobileCta
