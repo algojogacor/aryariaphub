@@ -11,6 +11,7 @@ interface FooterProps {
     place: string;
     shareAria: string;
     copyAllAria: string;
+    updatedLabel: string;
     aria: {
       instagram: string;
       linkedin: string;
@@ -82,6 +83,10 @@ export function Footer({ copy, clipboard, allLinksText }: FooterProps) {
           <span className="text-sm text-ink/50">
             <LocalTime /> WIB
           </span>
+          <span aria-hidden="true" className="text-ink/25">
+            ·
+          </span>
+          <span className="text-sm text-ink/40">{copy.updatedLabel}</span>
         </div>
 
         <nav aria-label="Social links">

@@ -13,6 +13,7 @@ import { Footer } from "@/components/hub/Footer";
 import { ToastHost } from "@/components/hub/Toast";
 import { QuickFind, type PaletteItem } from "@/components/hub/QuickFind";
 import { BackToTop } from "@/components/hub/BackToTop";
+import { MobileCta } from "@/components/hub/MobileCta";
 
 /* Minimal shape of document.startViewTransition (progressive enhancement) */
 interface ViewTransitionCapableDocument extends Document {
@@ -86,6 +87,7 @@ export default function Home() {
   const featuredProducts = featuredMeta.map((meta) => ({
     ...meta,
     desc: t.featured.desc[meta.id],
+    stats: t.featured.stats[meta.id],
   }));
 
   const secondaryProducts = secondaryMeta.map((meta) => ({
@@ -169,6 +171,7 @@ export default function Home() {
           copyAria={t.clipboard.copyAria}
           copiedMessage={t.clipboard.copied}
           statusBadge={t.featured.statusBadge}
+          statLabels={t.featured.statLabels}
         />
 
         <SecondaryProducts
@@ -189,6 +192,14 @@ export default function Home() {
 
       {/* Appears after the hero scrolls away; takes you back to the wordmark */}
       <BackToTop ariaLabel={t.footer.backToTopAria} />
+
+      {/* Phone-only quick actions: jump to the first product, or search */}
+      <MobileCta
+        searchAria={t.hero.kbdAria}
+        primaryLabel={featuredMeta[0].name}
+        primaryAria={t.hero.shortcutAria(featuredMeta[0].name)}
+        primaryHref={`#${featuredMeta[0].id}`}
+      />
 
       {/* Transient quick finder: summoned by Ctrl K, Cmd K, or "/" */}
       <QuickFind

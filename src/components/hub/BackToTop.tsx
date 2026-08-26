@@ -70,7 +70,7 @@ export function BackToTop({ ariaLabel }: BackToTopProps) {
         onClick={handleClick}
         aria-label={ariaLabel}
         title={ariaLabel}
-        className="invisible opacity-0 fixed right-5 bottom-5 z-[45] flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ink/10 bg-base text-ink/60 shadow-[0_6px_20px_-8px_rgb(26_26_26/0.35)] transition-[opacity,visibility,transform,border-color,color] duration-300 hover:border-action/40 hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:scale-95 sm:right-6 sm:bottom-6"
+        className="invisible opacity-0 fixed right-6 bottom-6 z-[45] hidden h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ink/10 bg-base text-ink/60 shadow-[0_6px_20px_-8px_rgb(26_26_26/0.35)] transition-[opacity,visibility,transform,border-color,color] duration-300 hover:border-action/40 hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:scale-95 sm:flex"
       >
         <ArrowUp size={18} strokeWidth={2} aria-hidden="true" />
       </button>

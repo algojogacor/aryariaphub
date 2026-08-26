@@ -8,6 +8,7 @@ import { ProductGlyph } from "./ProductGlyph";
 
 export interface LocalizedProduct extends ProductMeta {
   desc: string;
+  stats?: { platform: string; audience: string; cost: string };
 }
 
 interface FeaturedProductCardProps {
@@ -16,11 +17,24 @@ interface FeaturedProductCardProps {
   copyAria: string;
   copiedMessage: string;
   statusBadge: string;
+  statLabels: { platform: string; audience: string; cost: string };
   variant?: "tall" | "wide";
 }
 
 function accentClasses(accent: ProductMeta["accent"]) {
   return accent === "action" ? "bg-action" : "bg-interactive";
+}
+
+/** One key/value stat line: tiny caps label + value, hairline separated */
+function StatLine({ label, value }: { label: string; value: string }) {
+  return (
+    <span className="flex flex-col gap-0.5">
+      <span className="text-[0.6rem] font-semibold tracking-[0.16em] text-ink/40 uppercase">
+        {label}
+      </span>
+      <span className="text-[0.82rem] font-semibold text-ink/80">{value}</span>
+    </span>
+  );
 }
 
 /**
@@ -34,6 +48,7 @@ function FeaturedProductCard({
   copyAria,
   copiedMessage,
   statusBadge,
+  statLabels,
   variant = "tall",
 }: FeaturedProductCardProps) {
   const isWide = variant === "wide";
@@ -79,6 +94,14 @@ function FeaturedProductCard({
     </>
   );
 
+  const statsBlock = product.stats ? (
+    <dl className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-3 border-t border-ink/10 pt-4">
+      <StatLine label={statLabels.platform} value={product.stats.platform} />
+      <StatLine label={statLabels.audience} value={product.stats.audience} />
+      <StatLine label={statLabels.cost} value={product.stats.cost} />
+    </dl>
+  ) : null;
+
   const linkRow = (
     <span className="inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-ink/70 transition-colors duration-200 group-hover:text-action">
       <span className="border-b-2 border-interactive pb-0.5 transition-colors duration-200 group-hover:border-action">
@@ -121,7 +144,10 @@ function FeaturedProductCard({
 
       {isWide ? (
         <>
-          <div className="md:col-span-4">{metaBlock}</div>
+          <div className="md:col-span-4">
+            {metaBlock}
+            {statsBlock}
+          </div>
           <div className="mt-5 md:col-span-8 md:mt-0">
             <p className="text-pretty text-[0.98rem] leading-relaxed text-ink/75">
               {product.desc}
@@ -135,6 +161,7 @@ function FeaturedProductCard({
           <p className="mt-4 text-pretty text-[0.98rem] leading-relaxed text-ink/75">
             {product.desc}
           </p>
+          {statsBlock}
           <div className="mt-auto pt-7">{actionRow}</div>
         </>
       )}
@@ -159,6 +186,7 @@ interface FeaturedProductsProps {
   copyAria: (name: string) => string;
   copiedMessage: string;
   statusBadge: string;
+  statLabels: { platform: string; audience: string; cost: string };
 }
 
 /**
@@ -175,6 +203,7 @@ export function FeaturedProducts({
   copyAria,
   copiedMessage,
   statusBadge,
+  statLabels,
 }: FeaturedProductsProps) {
   const [forUnair, kontrakPaham, griyaLapor] = products;
 
@@ -219,6 +248,7 @@ export function FeaturedProducts({
               copyAria={copyAria(forUnair.name)}
               copiedMessage={copiedMessage}
               statusBadge={statusBadge}
+              statLabels={statLabels}
             />
           </Reveal>
 
@@ -229,6 +259,7 @@ export function FeaturedProducts({
               copyAria={copyAria(kontrakPaham.name)}
               copiedMessage={copiedMessage}
               statusBadge={statusBadge}
+              statLabels={statLabels}
             />
           </Reveal>
 
@@ -239,6 +270,7 @@ export function FeaturedProducts({
               copyAria={copyAria(griyaLapor.name)}
               copiedMessage={copiedMessage}
               statusBadge={statusBadge}
+              statLabels={statLabels}
               variant="wide"
             />
           </Reveal>

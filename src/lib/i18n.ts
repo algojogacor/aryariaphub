@@ -90,8 +90,15 @@ export interface Copy {
     label: string;
     sub: string;
     desc: Record<string, string>;
+    /** short factual stat lines per product (bilingual values) */
+    stats: Record<string, { platform: string; audience: string; cost: string }>;
     visitAria: (name: string, domain: string) => string;
     statusBadge: string;
+    statLabels: {
+      platform: string;
+      audience: string;
+      cost: string;
+    };
   };
   secondary: {
     label: string;
@@ -131,6 +138,7 @@ export interface Copy {
     shareAria: string;
     copyAllAria: string;
     backToTopAria: string;
+    updatedLabel: string;
     aria: {
       instagram: string;
       linkedin: string;
@@ -178,8 +186,30 @@ export const copy: Record<Lang, Copy> = {
         griyalapor:
           "A bookkeeping app for PPOB agents. Log transactions, track income, and manage daily reports in one place.",
       },
+      stats: {
+        forunair: {
+          platform: "Web + Android",
+          audience: "UNAIR students",
+          cost: "Free",
+        },
+        kontrakpaham: {
+          platform: "Web",
+          audience: "Everyday Indonesians",
+          cost: "Free to start",
+        },
+        griyalapor: {
+          platform: "Web",
+          audience: "PPOB agents",
+          cost: "Free",
+        },
+      },
       visitAria: (name, domain) => `Visit ${name} at ${domain}`,
       statusBadge: "Live and maintained",
+      statLabels: {
+        platform: "Platform",
+        audience: "For",
+        cost: "Cost",
+      },
     },
     secondary: {
       label: "Everything else",
@@ -221,6 +251,7 @@ export const copy: Record<Lang, Copy> = {
       shareAria: "Share this page",
       copyAllAria: "Copy all product links",
       backToTopAria: "Back to top",
+      updatedLabel: "Updated Aug 2026",
       aria: {
         instagram: "aryariap on Instagram",
         linkedin: "aryariap on LinkedIn",
@@ -266,8 +297,30 @@ export const copy: Record<Lang, Copy> = {
         griyalapor:
           "Aplikasi pencatatan keuangan untuk agen PPOB. Catat transaksi, pantau pemasukan, dan kelola laporan harian dalam satu tempat.",
       },
+      stats: {
+        forunair: {
+          platform: "Web + Android",
+          audience: "Mahasiswa UNAIR",
+          cost: "Gratis",
+        },
+        kontrakpaham: {
+          platform: "Web",
+          audience: "Masyarakat umum",
+          cost: "Gratis untuk mulai",
+        },
+        griyalapor: {
+          platform: "Web",
+          audience: "Agen PPOB",
+          cost: "Gratis",
+        },
+      },
       visitAria: (name, domain) => `Buka ${name} di ${domain}`,
       statusBadge: "Aktif dan terawat",
+      statLabels: {
+        platform: "Platform",
+        audience: "Untuk",
+        cost: "Biaya",
+      },
     },
     secondary: {
       label: "Sisanya",
@@ -309,6 +362,7 @@ export const copy: Record<Lang, Copy> = {
       shareAria: "Bagikan halaman ini",
       copyAllAria: "Salin semua tautan produk",
       backToTopAria: "Kembali ke atas",
+      updatedLabel: "Diperbarui Agu 2026",
       aria: {
         instagram: "aryariap di Instagram",
         linkedin: "aryariap di LinkedIn",

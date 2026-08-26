@@ -374,6 +374,7 @@ article:target {
   [role="status"],
   [role="dialog"],
   .toast-host,
+  .mobile-cta,
   button {
     display: none !important;
   }
