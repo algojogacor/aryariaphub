@@ -83,6 +83,7 @@ export interface Copy {
     note: string;
     shortcutsLabel: string;
     shortcutAria: (name: string) => string;
+    kbdAria: string;
   };
   featured: {
     label: string;
@@ -106,6 +107,16 @@ export interface Copy {
   identity: {
     label: string;
     aria: string;
+  };
+  palette: {
+    label: string;
+    placeholder: string;
+    openHint: string;
+    copyHint: string;
+    portfolioRow: string;
+    emailRow: string;
+    empty: string;
+    escKey: string;
   };
   footer: {
     name: string;
@@ -144,6 +155,7 @@ export const copy: Record<Lang, Copy> = {
       note: "Every link here points to a live product I built and still run. If one fits, use it. The portfolio tells you the rest.",
       shortcutsLabel: "Jump to",
       shortcutAria: (name) => `Jump to ${name} on this page`,
+      kbdAria: "Open the quick finder (Ctrl K)",
     },
     featured: {
       label: "Main products",
@@ -176,6 +188,16 @@ export const copy: Record<Lang, Copy> = {
     identity: {
       label: "Built by one person",
       aria: "Open the portfolio of Arya Rizky Ardhi Pratama",
+    },
+    palette: {
+      label: "Quick find",
+      placeholder: "Type to filter...",
+      openHint: "Enter to open",
+      copyHint: "Enter to copy",
+      portfolioRow: "Portfolio",
+      emailRow: "Email",
+      empty: "Nothing matches that.",
+      escKey: "Esc",
     },
     footer: {
       name: "aryariap",
@@ -212,6 +234,7 @@ export const copy: Record<Lang, Copy> = {
       note: "Tiap tautan di sini mengarah ke produk yang saya buat dan masih saya jalankan. Kalau ada yang cocok, pakai. Sisanya ada di portofolio.",
       shortcutsLabel: "Lompat ke",
       shortcutAria: (name) => `Lompat ke ${name} di halaman ini`,
+      kbdAria: "Buka pencarian cepat (Ctrl K)",
     },
     featured: {
       label: "Produk utama",
@@ -244,6 +267,16 @@ export const copy: Record<Lang, Copy> = {
     identity: {
       label: "Dibuat oleh satu orang",
       aria: "Buka portofolio Arya Rizky Ardhi Pratama",
+    },
+    palette: {
+      label: "Cari cepat",
+      placeholder: "Ketik untuk menyaring...",
+      openHint: "Enter untuk buka",
+      copyHint: "Enter untuk salin",
+      portfolioRow: "Portofolio",
+      emailRow: "Email",
+      empty: "Tidak ada yang cocok.",
+      escKey: "Esc",
     },
     footer: {
       name: "aryariap",

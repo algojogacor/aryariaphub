@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { copy, featuredMeta, secondaryMeta, type Lang } from "@/lib/i18n";
 import { langStore, parseLang } from "@/lib/lang-store";
@@ -11,6 +11,7 @@ import { SecondaryProducts } from "@/components/hub/SecondaryProducts";
 import { IdentityBlock } from "@/components/hub/IdentityBlock";
 import { Footer } from "@/components/hub/Footer";
 import { ToastHost } from "@/components/hub/Toast";
+import { QuickFind, type PaletteItem } from "@/components/hub/QuickFind";
 
 /* Minimal shape of document.startViewTransition (progressive enhancement) */
 interface ViewTransitionCapableDocument extends Document {
@@ -31,6 +32,34 @@ export default function Home() {
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
   }, [t.htmlLang]);
+
+  /* Shareable language: a link like ?lang=id opens the hub in Indonesian.
+     The param is applied once, after hydration. */
+  useEffect(() => {
+    try {
+      const param = new URLSearchParams(window.location.search).get("lang");
+      if (param === "id" || param === "en") langStore.set(param);
+    } catch {
+      /* no URLSearchParams support: keep the stored choice */
+    }
+  }, []);
+
+  /* Once the visitor actively switches languages, keep the address bar
+     in sync so the URL is always safe to share. Skipped on first render. */
+  const firstLangRun = useRef(true);
+  useEffect(() => {
+    if (firstLangRun.current) {
+      firstLangRun.current = false;
+      return;
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState(null, "", url);
+    } catch {
+      /* history unavailable: the toggle still works, just no URL sync */
+    }
+  }, [lang]);
 
   const handleLangChange = useCallback((next: Lang) => {
     const doc = document as ViewTransitionCapableDocument;
@@ -66,6 +95,32 @@ export default function Home() {
     id: meta.id,
     name: meta.name,
   }));
+
+  const paletteItems: PaletteItem[] = [
+    ...[...featuredProducts, ...secondaryProducts].map((product) => ({
+      id: product.id,
+      name: product.name,
+      domain: product.domain,
+      url: product.url,
+      kind: "open" as const,
+    })),
+    {
+      id: "portfolio",
+      name: t.palette.portfolioRow,
+      domain: "portfolio.aryariap.my.id",
+      url: "https://portfolio.aryariap.my.id",
+      kind: "open" as const,
+    },
+    {
+      id: "email",
+      name: t.palette.emailRow,
+      domain: "hello@aryariap.my.id",
+      url: "",
+      kind: "copy" as const,
+      value: "hello@aryariap.my.id",
+      successMessage: t.clipboard.emailCopied,
+    },
+  ];
 
   return (
     <div className="flex min-h-svh flex-col bg-base font-body text-ink">
@@ -112,6 +167,15 @@ export default function Home() {
       <Footer copy={t.footer} clipboard={t.clipboard} />
 
       <ToastHost />
+
+      {/* Transient quick finder: summoned by Ctrl K, Cmd K, or "/" */}
+      <QuickFind
+        label={t.palette.label}
+        placeholder={t.palette.placeholder}
+        empty={t.palette.empty}
+        escKey={t.palette.escKey}
+        items={paletteItems}
+      />
     </div>
   );
 }

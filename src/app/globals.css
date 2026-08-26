@@ -175,6 +175,22 @@
   animation: hub-toast-in 0.25s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
+/* Draining bar under the toast: shows how long it stays on screen.
+   Duration matches the 2.4s host timeout in Toast.tsx. */
+@keyframes hub-toast-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-drain {
+  animation: hub-toast-drain 2.4s linear both;
+  transform-origin: left;
+}
+
 /* ------------------------------------------------------------------
    Underline that grows on hover (hero shortcuts)
 ------------------------------------------------------------------- */
@@ -192,6 +208,38 @@
 .u-grow:hover,
 .u-grow:focus-visible {
   background-size: 100% 2px;
+}
+
+/* ------------------------------------------------------------------
+   Quick finder (command palette) entrance
+------------------------------------------------------------------- */
+
+@keyframes hub-palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hub-palette-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.palette-in {
+  animation: hub-palette-in 0.22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.palette-backdrop-in {
+  animation: hub-palette-backdrop-in 0.18s ease-out both;
 }
 
 /* ------------------------------------------------------------------
@@ -214,6 +262,7 @@
   .grain,
   [role="group"],
   [role="status"],
+  [role="dialog"],
   .toast-host,
   button {
     display: none !important;
@@ -273,5 +322,21 @@
   .u-grow {
     transition: none !important;
     background-size: 100% 2px;
+  }
+
+  .toast-drain {
+    display: none;
+  }
+
+  /* Blanket safety net: any transition or animation not listed above
+     (hovers, pulses, palette entrances) settles instantly. This also
+     stops the always-running status dots from pinging forever. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

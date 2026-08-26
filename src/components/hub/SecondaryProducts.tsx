@@ -54,9 +54,9 @@ export function SecondaryProducts({
                   <span className="flex shrink-0 items-center gap-3 sm:w-52">
                     <span
                       aria-hidden="true"
-                      className="inline-block h-1 w-7 rounded-full bg-interactive"
+                      className="inline-block h-1 w-7 rounded-full bg-interactive transition-all duration-500 ease-out group-hover:w-11"
                     />
-                    <span className="font-display text-base font-medium text-ink/40 italic">
+                    <span className="font-display text-base font-medium text-ink/40 italic transition-colors duration-500 group-hover:text-ink/65">
                       {product.index}
                     </span>
                     <h3 className="font-display text-[1.15rem] font-semibold tracking-tight text-ink">

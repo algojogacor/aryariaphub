@@ -30,7 +30,7 @@ export function LanguageToggle({ lang, onLangChange, labels }: LanguageTogglePro
         onClick={() => onLangChange("en")}
         aria-pressed={lang === "en"}
         aria-label={labels.ariaEnglish}
-        className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors duration-200 ${
+        className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-all duration-200 active:scale-95 ${
           lang === "en"
             ? "bg-action text-white"
             : "text-ink/55 hover:bg-ink/5 hover:text-action"
@@ -48,7 +48,7 @@ export function LanguageToggle({ lang, onLangChange, labels }: LanguageTogglePro
         onClick={() => onLangChange("id")}
         aria-pressed={lang === "id"}
         aria-label={labels.ariaIndonesian}
-        className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors duration-200 ${
+        className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-all duration-200 active:scale-95 ${
           lang === "id"
             ? "bg-action text-white"
             : "text-ink/55 hover:bg-ink/5 hover:text-action"

@@ -54,10 +54,15 @@ export function ToastHost() {
       {items.map((item) => (
         <div
           key={item.id}
-          className="toast-in flex items-center gap-2.5 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-base shadow-[0_10px_30px_-10px_rgb(26_26_26/0.5)]"
+          className="toast-in relative flex items-center gap-2.5 overflow-hidden rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-base shadow-[0_10px_30px_-10px_rgb(26_26_26/0.5)]"
         >
           <Check size={15} strokeWidth={2.5} aria-hidden="true" className="text-interactive" />
           <span>{item.message}</span>
+          {/* Lifetime bar: drains over the same 2.4s the toast stays */}
+          <span
+            aria-hidden="true"
+            className="toast-drain absolute inset-x-0 bottom-0 h-0.5 bg-interactive/80"
+          />
         </div>
       ))}
     </div>

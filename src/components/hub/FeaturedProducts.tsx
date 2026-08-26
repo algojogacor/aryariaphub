@@ -46,9 +46,9 @@ function FeaturedProductCard({
           <span className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className={`inline-block h-1 w-9 rounded-full ${accentClasses(product.accent)}`}
+              className={`inline-block h-1 w-9 rounded-full transition-all duration-500 ease-out group-hover:w-14 ${accentClasses(product.accent)}`}
             />
-            <span className="font-display text-lg font-medium text-ink/35 italic">
+            <span className="font-display text-lg font-medium text-ink/35 italic transition-colors duration-500 group-hover:text-ink/60">
               {product.index}
             </span>
           </span>

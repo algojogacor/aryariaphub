@@ -2,6 +2,7 @@
 
 import { MapPin } from "lucide-react";
 import { Grain } from "./Grain";
+import { PaletteHint } from "./PaletteHint";
 
 interface HeroShortcut {
   id: string;
@@ -17,6 +18,7 @@ interface HeroProps {
     note: string;
     shortcutsLabel: string;
     shortcutAria: (name: string) => string;
+    kbdAria: string;
   };
   shortcuts: HeroShortcut[];
 }
@@ -68,9 +70,12 @@ export function Hero({ copy, shortcuts }: HeroProps) {
             </p>
 
             <nav aria-label={copy.shortcutsLabel} className="mt-6">
-              <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-ink/40 uppercase">
-                {copy.shortcutsLabel}
-              </p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-ink/40 uppercase">
+                  {copy.shortcutsLabel}
+                </p>
+                <PaletteHint ariaLabel={copy.kbdAria} />
+              </div>
               <ul className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5">
                 {shortcuts.map((product, i) => (
                   <li key={product.id} className="flex items-center gap-2">

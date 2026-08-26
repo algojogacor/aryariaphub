@@ -79,7 +79,7 @@ export function Footer({ copy, clipboard }: FooterProps) {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-colors duration-200 hover:bg-base hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-all duration-200 hover:-translate-y-0.5 hover:bg-base hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:translate-y-0"
                 >
                   <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 </a>
