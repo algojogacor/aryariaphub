@@ -38,3 +38,34 @@ Stage Summary:
 - Complete single-page product hub delivered at `/`; lint passes; dev server clean.
 - Key decisions: next/font/google instead of raw <link> (proper Next.js font loading), stateless DOM-based Reveal (lint-clean + re-render-safe), entry-based animation range (guarantees last-element completion), stretched-anchor cards (big touch targets, one link per card).
 - Unresolved/risks: none known. Social URLs use the placeholders the owner will replace (WhatsApp number is `62xxxxxxxxxx` by design). Next.js dev-tools "N" badge visible in dev only, not in production.
+
+---
+Task ID: 2
+Agent: webDevReview (cron 337769)
+Task: Periodic review round. QA the current state via agent-browser, then add features and styling polish while keeping every design-brief constraint (no UI libraries, bilingual copy rules, asymmetrical layout, mobile-first 375px, no persistent UI beyond the language toggle).
+
+Work Log:
+- Reviewed worklog (stage 1 complete, stable). Ran baseline QA: HTTP 200, zero console/page errors, mobile 375px overflow 0, all 7 scroll reveals complete, 1 h1, 10 external links all with noopener noreferrer.
+- NEW FEATURE copy-link buttons: created `Toast.tsx` (ToastHost listening for `hub-toast` window CustomEvents, role=status, aria-live=polite, auto-dismiss 2.4s, toast-in keyframe) and `CopyButton.tsx` (clipboard write with execCommand fallback, Copy→Check icon swap, positioned sibling ABOVE the stretched anchor via relative z-10 so no button is ever nested inside a link). Wired into all 3 featured cards (right side of the domain link row, flex justify-between), the VPN row (end of right cluster), and a new copy-email button in the footer.
+- NEW FEATURE language persistence: `src/lib/lang-store.ts` external store (localStorage `aryariap-lang`, cross-tab storage-event sync) consumed via `useSyncExternalStore` with getServerSnapshot "en" — hydration-safe, no setState-in-effect (lint rule), first visit still defaults to English per brief.
+- NEW FEATURE accessibility: skip-to-content link (`sr-only focus:not-sr-only`, jumps to `#main` with tabIndex -1, EN/ID labels) and an sr-only polite live region announcing language changes ("Language set to English" / "Bahasa diganti ke Bahasa Indonesia").
+- NEW FEATURE SEO: JSON-LD `@graph` in layout.tsx (Person: Arya Rizky Ardhi Pratama + ItemList of the 4 products as WebSite entries, factual descriptions only, sameAs socials).
+- STYLING POLISH: Fraunces loaded with `axes: ["opsz"]` + `font-optical-sizing: auto` on .font-display (proper display cuts at large sizes); italic Fraunces for section sub-lines and index numerals (editorial character); card `:active` press feedback (translateY -1px + tighter shadow); tag pills now transition border/text color on card hover; inactive language-toggle buttons get subtle bg on hover; warm thin custom scrollbar (webkit + firefox); focus-visible outline on footer icon links; toast entrance animation; reduced-motion now also disables :active transforms and toast animation.
+- BUG FIXED (found in QA): VPN secondary row right cluster (tags + domain + copy button) did not wrap on 375px → 2px horizontal overflow, copy button at x=377. Added `flex-wrap justify-end` to the cluster; re-measured overflow 0 with zero offending elements.
+- i18n: added strings for skip link, language announcements, clipboard copy/copied (EN + ID). Full copy re-audit: zero em dashes, zero banned words.
+
+Verification (agent-browser + VLM):
+- Fresh browser session: zero page errors, clean console (earlier errors were stale HMR artifacts from mid-edit states; verified by closing and reopening the browser).
+- Copy buttons: ForUnair copies `https://unair.aryariap.my.id` + "Link copied" toast; footer copies `hello@aryariap.my.id` + "Email address copied"; ID mode shows "Salin tautan VPN aryariap" + "Tautan disalin". Clicks do NOT leak to the stretched card links (tab count stayed 1). Headless env blocks clipboard permissions; verified via stub + confirmed the execCommand fallback succeeds with a real user gesture.
+- Language persistence: switched to ID → localStorage `aryariap-lang=id`, html lang=id; after full reload page stays Indonesian. Toggle back to EN works.
+- Skip link: hidden (absolute, clip-path inset(50%), 1px) when unfocused; visible (fixed, clip-path none, z-70) when focused.
+- JSON-LD parses: Person "Arya Rizky Ardhi Pratama" + 4 products.
+- Mobile 375x812: overflow 0, no elements beyond viewport, copy buttons present, VLM review passed (no clipping, cards clean, footer uncramped).
+- Desktop 1440x900: toast centered bottom (cx=720), legible dark pill with blue check; hero verified complete; all 7 reveals reach opacity 1 at page bottom.
+- Lint passes; dev log clean (200s only).
+
+Stage Summary:
+- Stage 2 complete: copy-to-clipboard across all products + email, language persistence, skip link, live-region announcements, JSON-LD, optical-sizing typography, press feedback, custom scrollbar, refined hovers.
+- Current status: stable, zero known bugs, all original brief constraints still hold.
+- Unresolved/risks: none functional. Headless test env cannot exercise the real clipboard permission grant (works in real browsers on https/localhost with user gesture). WhatsApp number remains the owner's placeholder by design.
+- Priority recommendations for next round: (1) OG share image asset for social previews, (2) per-product favicon-style glyph drawn in Lucide strokes for a touch more identity in cards, (3) consider `robots.txt` / sitemap touches for the hub domain, (4) optional: `prefers-color-scheme` dark variant IF the owner wants it (brief specifies light palette only, so currently not implemented).

@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Onest } from "next/font/google";
 import "./globals.css";
 
-/* Display face: Fraunces (variable, with soft/wonk axes available) */
+/* Display face: Fraunces (variable, optical sizing on for display cuts) */
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
   display: "swap",
+  axes: ["opsz"],
 });
 
 /* Body face: Onest */
@@ -45,6 +46,84 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/* Factual structured data: the person behind the page and the list of products */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: "Arya Rizky Ardhi Pratama",
+      alternateName: "aryariap",
+      url: "https://portfolio.aryariap.my.id",
+      email: "mailto:hello@aryariap.my.id",
+      homeLocation: {
+        "@type": "Place",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Surabaya",
+          addressCountry: "ID",
+        },
+      },
+      knowsAbout: ["Law", "Web development"],
+      sameAs: [
+        "https://instagram.com/aryariap",
+        "https://linkedin.com/in/aryariap",
+        "https://github.com/aryariap",
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: "Products by aryariap",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "WebSite",
+            name: "ForUnair",
+            url: "https://unair.aryariap.my.id",
+            description:
+              "An app for UNAIR students for class schedules, assignments, campus info, and academic reminders.",
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "WebSite",
+            name: "KontrakPaham",
+            url: "https://kontrakpaham.aryariap.my.id",
+            description:
+              "An AI-powered contract analysis tool that explains risky clauses in plain language.",
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          item: {
+            "@type": "WebSite",
+            name: "GriyaLapor",
+            url: "https://griyalapor.aryariap.my.id",
+            description:
+              "A bookkeeping app for PPOB agents: transactions, income tracking, and daily reports.",
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          item: {
+            "@type": "WebSite",
+            name: "VPN aryariap",
+            url: "https://vpn.aryariap.my.id",
+            description:
+              "A free WireGuard VPN, access by request.",
+          },
+        },
+      ],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -60,6 +139,11 @@ export default function RootLayout({
           <style>{`.scroll-reveal-fallback{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
         {children}
+        <script
+          type="application/ld+json"
+          // Structured data is generated server-side from static constants
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );

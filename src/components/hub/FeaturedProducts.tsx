@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ProductMeta } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
+import { CopyButton } from "./CopyButton";
 
 export interface LocalizedProduct extends ProductMeta {
   desc: string;
@@ -11,6 +12,8 @@ export interface LocalizedProduct extends ProductMeta {
 interface FeaturedProductCardProps {
   product: LocalizedProduct;
   visitAria: string;
+  copyAria: string;
+  copiedMessage: string;
   variant?: "tall" | "wide";
 }
 
@@ -20,11 +23,14 @@ function accentClasses(accent: ProductMeta["accent"]) {
 
 /**
  * Featured product card. The whole card is one link (stretched anchor
- * pattern): clicking anywhere opens the product in a new tab.
+ * pattern): clicking anywhere opens the product in a new tab. The copy
+ * button sits above the stretched anchor as a positioned sibling.
  */
 function FeaturedProductCard({
   product,
   visitAria,
+  copyAria,
+  copiedMessage,
   variant = "tall",
 }: FeaturedProductCardProps) {
   const isWide = variant === "wide";
@@ -37,11 +43,11 @@ function FeaturedProductCard({
             aria-hidden="true"
             className={`inline-block h-1 w-9 rounded-full ${accentClasses(product.accent)}`}
           />
-          <span className="font-display text-base font-medium text-ink/40">
+          <span className="font-display text-lg font-medium text-ink/35 italic">
             {product.index}
           </span>
         </span>
-        <span className="rounded-lg border border-ink/10 bg-base px-2.5 py-1 text-xs font-medium tracking-wide whitespace-nowrap text-ink/60">
+        <span className="rounded-lg border border-ink/10 bg-base px-2.5 py-1 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-ink/60 transition-colors duration-200 group-hover:border-ink/20 group-hover:text-ink/80">
           {product.tags}
         </span>
       </div>
@@ -72,6 +78,17 @@ function FeaturedProductCard({
     </span>
   );
 
+  const actionRow = (
+    <div className="flex items-center justify-between gap-4">
+      {linkRow}
+      <CopyButton
+        value={product.url}
+        ariaLabel={copyAria}
+        successMessage={copiedMessage}
+      />
+    </div>
+  );
+
   return (
     <article
       className={`card-lift group relative flex h-full flex-col rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8 ${
@@ -85,7 +102,7 @@ function FeaturedProductCard({
             <p className="text-[0.98rem] leading-relaxed text-ink/75">
               {product.desc}
             </p>
-            <div className="mt-6">{linkRow}</div>
+            <div className="mt-6">{actionRow}</div>
           </div>
         </>
       ) : (
@@ -94,7 +111,7 @@ function FeaturedProductCard({
           <p className="mt-4 text-[0.98rem] leading-relaxed text-ink/75">
             {product.desc}
           </p>
-          <div className="mt-auto pt-7">{linkRow}</div>
+          <div className="mt-auto pt-7">{actionRow}</div>
         </>
       )}
 
@@ -115,6 +132,8 @@ interface FeaturedProductsProps {
   label: string;
   sub: string;
   visitAria: (name: string, domain: string) => string;
+  copyAria: (name: string) => string;
+  copiedMessage: string;
 }
 
 /**
@@ -128,6 +147,8 @@ export function FeaturedProducts({
   label,
   sub,
   visitAria,
+  copyAria,
+  copiedMessage,
 }: FeaturedProductsProps) {
   const [forUnair, kontrakPaham, griyaLapor] = products;
 
@@ -142,7 +163,7 @@ export function FeaturedProducts({
             >
               {label}
             </p>
-            <p className="mt-3 font-display text-[clamp(1.35rem,3vw,1.8rem)] font-medium tracking-tight text-ink">
+            <p className="mt-3 font-display text-[clamp(1.35rem,3vw,1.8rem)] font-medium tracking-tight text-ink italic">
               {sub}
             </p>
           </div>
@@ -153,6 +174,8 @@ export function FeaturedProducts({
             <FeaturedProductCard
               product={forUnair}
               visitAria={visitAria(forUnair.name, forUnair.domain)}
+              copyAria={copyAria(forUnair.name)}
+              copiedMessage={copiedMessage}
             />
           </Reveal>
 
@@ -160,6 +183,8 @@ export function FeaturedProducts({
             <FeaturedProductCard
               product={kontrakPaham}
               visitAria={visitAria(kontrakPaham.name, kontrakPaham.domain)}
+              copyAria={copyAria(kontrakPaham.name)}
+              copiedMessage={copiedMessage}
             />
           </Reveal>
 
@@ -167,6 +192,8 @@ export function FeaturedProducts({
             <FeaturedProductCard
               product={griyaLapor}
               visitAria={visitAria(griyaLapor.name, griyaLapor.domain)}
+              copyAria={copyAria(griyaLapor.name)}
+              copiedMessage={copiedMessage}
               variant="wide"
             />
           </Reveal>

@@ -33,7 +33,7 @@ export function LanguageToggle({ lang, onLangChange, labels }: LanguageTogglePro
         className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors duration-200 ${
           lang === "en"
             ? "bg-action text-white"
-            : "text-ink/55 hover:text-action"
+            : "text-ink/55 hover:bg-ink/5 hover:text-action"
         }`}
       >
         {labels.english}
@@ -51,7 +51,7 @@ export function LanguageToggle({ lang, onLangChange, labels }: LanguageTogglePro
         className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors duration-200 ${
           lang === "id"
             ? "bg-action text-white"
-            : "text-ink/55 hover:text-action"
+            : "text-ink/55 hover:bg-ink/5 hover:text-action"
         }`}
       >
         {labels.indonesian}

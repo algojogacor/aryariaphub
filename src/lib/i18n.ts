@@ -60,6 +60,8 @@ export const secondaryMeta: ProductMeta[] = [
 
 export interface Copy {
   htmlLang: string;
+  skipToContent: string;
+  langAnnouncement: Record<Lang, string>;
   toggle: {
     groupLabel: string;
     english: string;
@@ -86,6 +88,12 @@ export interface Copy {
     desc: Record<string, string>;
     visitAria: (name: string, domain: string) => string;
   };
+  clipboard: {
+    copyAria: (name: string) => string;
+    copied: string;
+    copyEmailAria: string;
+    emailCopied: string;
+  };
   identity: {
     label: string;
     aria: string;
@@ -107,6 +115,11 @@ export interface Copy {
 export const copy: Record<Lang, Copy> = {
   en: {
     htmlLang: "en",
+    skipToContent: "Skip to content",
+    langAnnouncement: {
+      en: "Language set to English",
+      id: "Language set to Indonesian",
+    },
     toggle: {
       groupLabel: "Language",
       english: "EN",
@@ -142,6 +155,12 @@ export const copy: Record<Lang, Copy> = {
       },
       visitAria: (name, domain) => `Visit ${name} at ${domain}`,
     },
+    clipboard: {
+      copyAria: (name) => `Copy the link to ${name}`,
+      copied: "Link copied",
+      copyEmailAria: "Copy the email address",
+      emailCopied: "Email address copied",
+    },
     identity: {
       label: "Built by one person",
       aria: "Open the portfolio of Arya Rizky Ardhi Pratama",
@@ -161,6 +180,11 @@ export const copy: Record<Lang, Copy> = {
   },
   id: {
     htmlLang: "id",
+    skipToContent: "Lewati ke konten utama",
+    langAnnouncement: {
+      en: "Bahasa diganti ke Bahasa Inggris",
+      id: "Bahasa diganti ke Bahasa Indonesia",
+    },
     toggle: {
       groupLabel: "Bahasa",
       english: "EN",
@@ -195,6 +219,12 @@ export const copy: Record<Lang, Copy> = {
         vpn: "WireGuard VPN gratis berbasis permohonan. Cepat dan aman. Tidak terbuka untuk semua orang, tapi bisa diminta.",
       },
       visitAria: (name, domain) => `Buka ${name} di ${domain}`,
+    },
+    clipboard: {
+      copyAria: (name) => `Salin tautan ${name}`,
+      copied: "Tautan disalin",
+      copyEmailAria: "Salin alamat email",
+      emailCopied: "Alamat email disalin",
     },
     identity: {
       label: "Dibuat oleh satu orang",

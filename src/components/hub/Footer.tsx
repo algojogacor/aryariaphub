@@ -1,6 +1,7 @@
 "use client";
 
 import { Instagram, Linkedin, Github, MessageCircle, Mail } from "lucide-react";
+import { CopyButton } from "./CopyButton";
 
 interface FooterProps {
   copy: {
@@ -14,6 +15,12 @@ interface FooterProps {
       whatsapp: string;
       email: string;
     };
+  };
+  clipboard: {
+    copyAria: (name: string) => string;
+    copied: string;
+    copyEmailAria: string;
+    emailCopied: string;
   };
 }
 
@@ -29,10 +36,10 @@ interface SocialLink {
 }
 
 /**
- * Minimal footer: the name, the year, and the socials.
- * Sits flush at the bottom of the page (mt-auto on the sticky layout).
+ * Minimal footer: the name, the year, and the socials, plus a small
+ * copy-email action. Sits flush at the bottom (mt-auto on the layout).
  */
-export function Footer({ copy }: FooterProps) {
+export function Footer({ copy, clipboard }: FooterProps) {
   const socials: SocialLink[] = [
     { href: "https://instagram.com/aryariap", label: copy.aria.instagram, icon: Instagram },
     { href: "https://linkedin.com/in/aryariap", label: copy.aria.linkedin, icon: Linkedin },
@@ -44,7 +51,7 @@ export function Footer({ copy }: FooterProps) {
   return (
     <footer className="mt-auto border-t border-ink/10 bg-surface">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-10">
-        <div className="flex items-baseline gap-x-3 gap-y-1 flex-wrap">
+        <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
           <span className="font-display text-xl font-semibold tracking-tight text-ink">
             {copy.name}
           </span>
@@ -65,12 +72,20 @@ export function Footer({ copy }: FooterProps) {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-colors duration-200 hover:bg-base hover:text-action"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-colors duration-200 hover:bg-base hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
                 >
                   <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 </a>
               </li>
             ))}
+            <li aria-hidden="true" className="mx-1 hidden h-5 w-px bg-ink/15 sm:block" />
+            <li>
+              <CopyButton
+                value="hello@aryariap.my.id"
+                ariaLabel={clipboard.copyEmailAria}
+                successMessage={clipboard.emailCopied}
+              />
+            </li>
           </ul>
         </nav>
       </div>

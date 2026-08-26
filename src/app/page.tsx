@@ -1,21 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  copy,
-  featuredMeta,
-  secondaryMeta,
-  type Lang,
-} from "@/lib/i18n";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { copy, featuredMeta, secondaryMeta, type Lang } from "@/lib/i18n";
+import { langStore, parseLang } from "@/lib/lang-store";
 import { LanguageToggle } from "@/components/hub/LanguageToggle";
 import { Hero } from "@/components/hub/Hero";
 import { FeaturedProducts } from "@/components/hub/FeaturedProducts";
 import { SecondaryProducts } from "@/components/hub/SecondaryProducts";
 import { IdentityBlock } from "@/components/hub/IdentityBlock";
 import { Footer } from "@/components/hub/Footer";
+import { ToastHost } from "@/components/hub/Toast";
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>("en");
+  const lang = parseLang(
+    useSyncExternalStore(
+      langStore.subscribe,
+      langStore.getSnapshot,
+      langStore.getServerSnapshot
+    )
+  );
   const t = copy[lang];
 
   /* Keep <html lang> in sync for assistive tech */
@@ -23,9 +26,9 @@ export default function Home() {
     document.documentElement.lang = t.htmlLang;
   }, [t.htmlLang]);
 
-  function handleLangChange(next: Lang) {
-    setLang(next);
-  }
+  const handleLangChange = useCallback((next: Lang) => {
+    langStore.set(next);
+  }, []);
 
   const featuredProducts = featuredMeta.map((meta) => ({
     ...meta,
@@ -39,9 +42,22 @@ export default function Home() {
 
   return (
     <div className="flex min-h-svh flex-col bg-base font-body text-ink">
+      {/* Keyboard users can jump past the hero straight to the directory */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-base"
+      >
+        {t.skipToContent}
+      </a>
+
       <LanguageToggle lang={lang} onLangChange={handleLangChange} labels={t.toggle} />
 
-      <main className="flex-1">
+      {/* Screen-reader feedback after switching languages */}
+      <span role="status" aria-live="polite" className="sr-only">
+        {t.langAnnouncement[lang]}
+      </span>
+
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Hero copy={t.hero} />
 
         <FeaturedProducts
@@ -49,6 +65,8 @@ export default function Home() {
           label={t.featured.label}
           sub={t.featured.sub}
           visitAria={t.featured.visitAria}
+          copyAria={t.clipboard.copyAria}
+          copiedMessage={t.clipboard.copied}
         />
 
         <SecondaryProducts
@@ -56,12 +74,16 @@ export default function Home() {
           label={t.secondary.label}
           sub={t.secondary.sub}
           visitAria={t.secondary.visitAria}
+          copyAria={t.clipboard.copyAria}
+          copiedMessage={t.clipboard.copied}
         />
 
         <IdentityBlock label={t.identity.label} aria={t.identity.aria} />
       </main>
 
-      <Footer copy={t.footer} />
+      <Footer copy={t.footer} clipboard={t.clipboard} />
+
+      <ToastHost />
     </div>
   );
 }
