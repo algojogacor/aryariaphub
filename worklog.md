@@ -69,3 +69,38 @@ Stage Summary:
 - Current status: stable, zero known bugs, all original brief constraints still hold.
 - Unresolved/risks: none functional. Headless test env cannot exercise the real clipboard permission grant (works in real browsers on https/localhost with user gesture). WhatsApp number remains the owner's placeholder by design.
 - Priority recommendations for next round: (1) OG share image asset for social previews, (2) per-product favicon-style glyph drawn in Lucide strokes for a touch more identity in cards, (3) consider `robots.txt` / sitemap touches for the hub domain, (4) optional: `prefers-color-scheme` dark variant IF the owner wants it (brief specifies light palette only, so currently not implemented).
+
+---
+Task ID: 3
+Agent: webDevReview (cron 337769)
+Task: Periodic review round. Baseline QA, then implement the stage-2 recommendations: per-product glyphs, OG share image, robots/sitemap, plus additional features (hero quick-jump anchors, view transitions, live clock, print stylesheet).
+
+Work Log:
+- Baseline QA: HTTP 200, zero console/page errors, mobile 375px overflow 0, all 7 reveals complete, copy buttons + persistence + JSON-LD intact.
+- NEW FEATURE per-product glyphs: `ProductGlyph.tsx` maps each product to a Lucide icon (ForUnair: GraduationCap, KontrakPaham: Scale, GriyaLapor: Receipt, VPN: Shield) rendered in an 11x11 rounded-lg tile with the card's accent color; tile lifts slightly on card hover. Added to the 3 featured cards only — one more lever keeping the secondary row visually lighter. `glyph` field added to ProductMeta in i18n.
+- NEW FEATURE hero quick-jump row: "Jump to / Lompat ke" nav under the hero meta line with the four product names as in-page anchor links (`#forunair` etc.), making the lead's "go straight to it" literal. Cards carry `id` + `scroll-mt-24` so anchors land clear of the fixed language toggle. u-grow underline micro-interaction (background-size 0%→100% on hover, instant underline under reduced motion).
+- NEW FEATURE View Transitions on language switch: `document.startViewTransition` + `flushSync` around the store update, guarded by prefers-reduced-motion check; default cross-fade softened to 0.22s via ::view-transition CSS. Falls back to plain swap on unsupported browsers.
+- NEW FEATURE live Surabaya clock: `LocalTime.tsx` writes textContent directly from a 30s interval (no React state, no hydration mismatch, lint-clean), Intl timezone Asia/Jakarta, renders as "15:23 WIB" in the footer next to Surabaya. Placeholder "--:--" server-side with suppressHydrationWarning.
+- NEW FEATURE OG share image (1200x630): built `public/og-src.html` with the site's real self-hosted Fraunces + Onest woff2 subsets inlined as base64 data URIs (extracted from the dev server's compiled CSS), same palette + grain + wordmark treatment; screenshotted via agent-browser at 1200x630 viewport into `public/og-image.png`; source HTML deleted after generation. Verified PNG dimensions and VLM-rendered quality (crisp text, no garbled glyphs, nothing clipped).
+- Metadata updated: openGraph.images (1200x630 + alt text), twitter card summary_large_image, metadataBase https://aryariap.my.id (NOTE for owner: adjust if the hub deploys to a different domain).
+- SEO static files: robots.txt now references the sitemap; `public/sitemap.xml` with the single hub URL (same domain assumption, noted for owner).
+- Print stylesheet in globals.css: hides grain/toggle/toast/buttons, forces reveals visible, flattens card shadows, break-inside avoid, links inherit ink — the hub prints as a plain paper directory.
+- i18n: added shortcutsLabel + shortcutAria strings (EN/ID). Full copy re-audit: zero em dashes, zero banned words (EN+ID), no forced triplets.
+
+Verification (agent-browser + VLM):
+- Fresh browser session after changes: zero page errors, clean console (mid-edit HMR errors were stale artifacts, confirmed by close/reopen).
+- Anchor jumps: #forunair and #vpn land at cardTop=70px, clear of the toggle (bottom 58px); URL hash updates; reveals complete after jump (opacity 1).
+- Glyphs: distinct Lucide SVGs render in all 3 featured cards (verified icon children counts differ), colored per accent.
+- View transition: startViewTransition fires on toggle (instrumented check), copy switches to ID ("Lompat ke"), lang attr updates.
+- Clock: footer shows "15:21"→"15:23" matching `TZ=Asia/Jakarta date` exactly; format regex passes.
+- Static assets: /og-image.png HTTP 200 (546KB image/png), /sitemap.xml 200, /robots.txt 200.
+- Compiled CSS contains: 1 print media block, .u-grow rules, ::view-transition rules.
+- Mobile 375x812 full scroll: overflow 0, zero offending elements, all reveals complete, shortcuts row wraps cleanly (nav width 335px), VLM confirms no crowding.
+- VLM review of hero + cards: shortcuts row wraps cleanly on mobile, glyph badges correctly identified (graduation cap, scales, receipt), no overlap or clipping, visual hierarchy intact.
+- Lint passes; dev log clean.
+
+Stage Summary:
+- Stage 3 complete: product glyph badges, hero quick-jump anchors, view-transition language switching, live WIB clock, OG share image + twitter card, robots + sitemap, print stylesheet, u-grow underlines.
+- Current status: stable, zero known bugs; all original brief constraints hold (one h1, asymmetrical layout, no persistent UI beyond the toggle, copy rules clean).
+- Unresolved/risks: (a) metadataBase/sitemap/robots assume https://aryariap.my.id — owner must adjust if the hub lives on another domain; (b) WhatsApp number still the owner's placeholder; (c) OG image text is baked (regenerate via the same screenshot method if product names change).
+- Priority recommendations for next round: (1) dynamic OG image via next/og instead of the static PNG if the owner wants it code-generated, (2) subtle per-card favicon fetch could add real product logos if the products expose them (needs owner consent), (3) consider minifying/optimizing og-image.png (546KB) with sharp for faster previews, (4) audit focus-visible order across all interactive elements once more with a real keyboard pass.

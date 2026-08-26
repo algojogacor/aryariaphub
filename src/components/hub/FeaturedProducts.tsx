@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ProductMeta } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 import { CopyButton } from "./CopyButton";
+import { ProductGlyph } from "./ProductGlyph";
 
 export interface LocalizedProduct extends ProductMeta {
   desc: string;
@@ -37,14 +38,17 @@ function FeaturedProductCard({
 
   const metaBlock = (
     <>
-      <div className="flex items-start justify-between gap-4">
-        <span className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className={`inline-block h-1 w-9 rounded-full ${accentClasses(product.accent)}`}
-          />
-          <span className="font-display text-lg font-medium text-ink/35 italic">
-            {product.index}
+      <div className="flex items-center justify-between gap-4">
+        <span className="flex items-center gap-3.5">
+          <ProductGlyph glyph={product.glyph} accent={product.accent} />
+          <span className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className={`inline-block h-1 w-9 rounded-full ${accentClasses(product.accent)}`}
+            />
+            <span className="font-display text-lg font-medium text-ink/35 italic">
+              {product.index}
+            </span>
           </span>
         </span>
         <span className="rounded-lg border border-ink/10 bg-base px-2.5 py-1 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-ink/60 transition-colors duration-200 group-hover:border-ink/20 group-hover:text-ink/80">
@@ -91,7 +95,8 @@ function FeaturedProductCard({
 
   return (
     <article
-      className={`card-lift group relative flex h-full flex-col rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8 ${
+      id={product.id}
+      className={`card-lift group relative flex h-full scroll-mt-24 flex-col rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8 ${
         isWide ? "md:grid md:grid-cols-12 md:items-center md:gap-8 md:p-9" : ""
       }`}
     >

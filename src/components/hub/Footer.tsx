@@ -2,6 +2,7 @@
 
 import { Instagram, Linkedin, Github, MessageCircle, Mail } from "lucide-react";
 import { CopyButton } from "./CopyButton";
+import { LocalTime } from "./LocalTime";
 
 interface FooterProps {
   copy: {
@@ -60,6 +61,12 @@ export function Footer({ copy, clipboard }: FooterProps) {
             ·
           </span>
           <span className="text-sm text-ink/50">{copy.place}</span>
+          <span aria-hidden="true" className="text-ink/25">
+            ·
+          </span>
+          <span className="text-sm text-ink/50">
+            <LocalTime /> WIB
+          </span>
         </div>
 
         <nav aria-label="Social links">

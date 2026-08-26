@@ -18,6 +18,7 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aryariap.my.id"),
   title: "aryariap - products by one person",
   description:
     "A single page listing the products built by Arya Rizky Ardhi Pratama: ForUnair, KontrakPaham, GriyaLapor, and more. Working tools, made in Surabaya.",
@@ -37,6 +38,21 @@ export const metadata: Metadata = {
       "One place to find every product built by Arya Rizky Ardhi Pratama. Working tools, made in Surabaya.",
     siteName: "aryariap",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "aryariap product hub: ForUnair, KontrakPaham, GriyaLapor, and VPN aryariap",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "aryariap - products by one person",
+    description:
+      "One place to find every product built by Arya Rizky Ardhi Pratama. Working tools, made in Surabaya.",
+    images: ["/og-image.png"],
   },
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { copy, featuredMeta, secondaryMeta, type Lang } from "@/lib/i18n";
 import { langStore, parseLang } from "@/lib/lang-store";
 import { LanguageToggle } from "@/components/hub/LanguageToggle";
@@ -10,6 +11,11 @@ import { SecondaryProducts } from "@/components/hub/SecondaryProducts";
 import { IdentityBlock } from "@/components/hub/IdentityBlock";
 import { Footer } from "@/components/hub/Footer";
 import { ToastHost } from "@/components/hub/Toast";
+
+/* Minimal shape of document.startViewTransition (progressive enhancement) */
+interface ViewTransitionCapableDocument extends Document {
+  startViewTransition?: (callback: () => void) => unknown;
+}
 
 export default function Home() {
   const lang = parseLang(
@@ -27,6 +33,22 @@ export default function Home() {
   }, [t.htmlLang]);
 
   const handleLangChange = useCallback((next: Lang) => {
+    const doc = document as ViewTransitionCapableDocument;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    /* Cross-fade the whole page when the browser supports it and the
+       user has not asked for reduced motion. Otherwise: plain swap. */
+    if (typeof doc.startViewTransition === "function" && !reducedMotion) {
+      doc.startViewTransition(() => {
+        flushSync(() => {
+          langStore.set(next);
+        });
+      });
+      return;
+    }
+
     langStore.set(next);
   }, []);
 
@@ -38,6 +60,11 @@ export default function Home() {
   const secondaryProducts = secondaryMeta.map((meta) => ({
     ...meta,
     desc: t.secondary.desc[meta.id],
+  }));
+
+  const shortcuts = [...featuredMeta, ...secondaryMeta].map((meta) => ({
+    id: meta.id,
+    name: meta.name,
   }));
 
   return (
@@ -58,7 +85,7 @@ export default function Home() {
       </span>
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Hero copy={t.hero} />
+        <Hero copy={t.hero} shortcuts={shortcuts} />
 
         <FeaturedProducts
           products={featuredProducts}

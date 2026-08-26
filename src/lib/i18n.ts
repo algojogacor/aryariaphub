@@ -14,6 +14,8 @@ export interface ProductMeta {
   tags: string;
   index: string;
   accent: "action" | "interactive";
+  /** Lucide icon name for the product glyph */
+  glyph: "graduation-cap" | "scale" | "receipt" | "shield";
 }
 
 export const featuredMeta: ProductMeta[] = [
@@ -25,6 +27,7 @@ export const featuredMeta: ProductMeta[] = [
     tags: "Productivity · Campus",
     index: "01",
     accent: "action",
+    glyph: "graduation-cap",
   },
   {
     id: "kontrakpaham",
@@ -34,6 +37,7 @@ export const featuredMeta: ProductMeta[] = [
     tags: "Legal-tech · AI",
     index: "02",
     accent: "interactive",
+    glyph: "scale",
   },
   {
     id: "griyalapor",
@@ -43,6 +47,7 @@ export const featuredMeta: ProductMeta[] = [
     tags: "Finance · PPOB",
     index: "03",
     accent: "action",
+    glyph: "receipt",
   },
 ];
 
@@ -55,6 +60,7 @@ export const secondaryMeta: ProductMeta[] = [
     tags: "Infrastructure · VPN",
     index: "04",
     accent: "interactive",
+    glyph: "shield",
   },
 ];
 
@@ -75,6 +81,8 @@ export interface Copy {
     meta: string;
     noteLabel: string;
     note: string;
+    shortcutsLabel: string;
+    shortcutAria: (name: string) => string;
   };
   featured: {
     label: string;
@@ -133,6 +141,8 @@ export const copy: Record<Lang, Copy> = {
       meta: "Law student and indie developer · Surabaya, Indonesia",
       noteLabel: "Why this page exists",
       note: "Every link here points to a live product I built and still run. If one fits, use it. The portfolio tells you the rest.",
+      shortcutsLabel: "Jump to",
+      shortcutAria: (name) => `Jump to ${name} on this page`,
     },
     featured: {
       label: "Main products",
@@ -198,6 +208,8 @@ export const copy: Record<Lang, Copy> = {
       meta: "Mahasiswa hukum dan indie developer · Surabaya, Indonesia",
       noteLabel: "Kenapa halaman ini ada",
       note: "Tiap tautan di sini mengarah ke produk yang saya buat dan masih saya jalankan. Kalau ada yang cocok, pakai. Sisanya ada di portofolio.",
+      shortcutsLabel: "Lompat ke",
+      shortcutAria: (name) => `Lompat ke ${name} di halaman ini`,
     },
     featured: {
       label: "Produk utama",

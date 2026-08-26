@@ -3,6 +3,11 @@
 import { MapPin } from "lucide-react";
 import { Grain } from "./Grain";
 
+interface HeroShortcut {
+  id: string;
+  name: string;
+}
+
 interface HeroProps {
   copy: {
     eyebrow: string;
@@ -10,15 +15,23 @@ interface HeroProps {
     meta: string;
     noteLabel: string;
     note: string;
+    shortcutsLabel: string;
+    shortcutAria: (name: string) => string;
   };
+  shortcuts: HeroShortcut[];
 }
 
 /**
  * Identity-first hero. Left: the wordmark and what this page is.
  * Right, pushed lower: a short note on why the page exists.
  * No animation here: the hero is above the fold, LCP comes first.
+ *
+ * Below the meta line sits a small in-page shortcut row: the four product
+ * names as anchor links, so the lead's promise ("go straight to it")
+ * is literal. These scroll within this page; the cards themselves
+ * remain the external links.
  */
-export function Hero({ copy }: HeroProps) {
+export function Hero({ copy, shortcuts }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -53,6 +66,30 @@ export function Hero({ copy }: HeroProps) {
               <MapPin size={15} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-action/80" />
               <span>{copy.meta}</span>
             </p>
+
+            <nav aria-label={copy.shortcutsLabel} className="mt-6">
+              <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-ink/40 uppercase">
+                {copy.shortcutsLabel}
+              </p>
+              <ul className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                {shortcuts.map((product, i) => (
+                  <li key={product.id} className="flex items-center gap-2">
+                    {i > 0 && (
+                      <span aria-hidden="true" className="text-ink/25 select-none">
+                        /
+                      </span>
+                    )}
+                    <a
+                      href={`#${product.id}`}
+                      aria-label={copy.shortcutAria(product.name)}
+                      className="u-grow rounded-sm pb-0.5 text-[0.92rem] font-semibold text-ink/70 transition-colors duration-200 hover:text-action focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-action"
+                    >
+                      {product.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           {/* Side note, offset lower for an editorial stagger */}

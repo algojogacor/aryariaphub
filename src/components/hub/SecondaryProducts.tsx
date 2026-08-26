@@ -46,7 +46,7 @@ export function SecondaryProducts({
           <ul className="flex flex-col gap-3">
             {products.map((product: ProductMeta & { desc: string }) => (
               <li key={product.id}>
-                <article className="card-lift group relative flex flex-col gap-3 rounded-lg border border-ink/10 bg-base p-5 transition-colors duration-200 hover:border-ink/25 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+                <article id={product.id} className="card-lift group relative flex scroll-mt-24 flex-col gap-3 rounded-lg border border-ink/10 bg-base p-5 transition-colors duration-200 hover:border-ink/25 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
                   <span className="flex shrink-0 items-center gap-3 sm:w-52">
                     <span
                       aria-hidden="true"
