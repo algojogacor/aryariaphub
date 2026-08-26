@@ -34,6 +34,8 @@ interface FooterProps {
 interface SocialLink {
   href: string;
   label: string;
+  /** "me" marks profile URLs that identify the same person (rel="me") */
+  me?: boolean;
   icon: React.ComponentType<{
     size?: number;
     strokeWidth?: number;
@@ -49,9 +51,9 @@ interface SocialLink {
  */
 export function Footer({ copy, clipboard, allLinksText }: FooterProps) {
   const socials: SocialLink[] = [
-    { href: "https://instagram.com/aryariap", label: copy.aria.instagram, icon: Instagram },
-    { href: "https://linkedin.com/in/aryariap", label: copy.aria.linkedin, icon: Linkedin },
-    { href: "https://github.com/aryariap", label: copy.aria.github, icon: Github },
+    { href: "https://instagram.com/aryariap", label: copy.aria.instagram, icon: Instagram, me: true },
+    { href: "https://linkedin.com/in/aryariap", label: copy.aria.linkedin, icon: Linkedin, me: true },
+    { href: "https://github.com/aryariap", label: copy.aria.github, icon: Github, me: true },
     { href: "https://wa.me/62xxxxxxxxxx", label: copy.aria.whatsapp, icon: MessageCircle },
     { href: "mailto:hello@aryariap.my.id", label: copy.aria.email, icon: Mail },
   ];
@@ -84,12 +86,12 @@ export function Footer({ copy, clipboard, allLinksText }: FooterProps) {
 
         <nav aria-label="Social links">
           <ul className="flex flex-wrap items-center gap-1.5">
-            {socials.map(({ href, label, icon: Icon }) => (
+            {socials.map(({ href, label, icon: Icon, me }) => (
               <li key={href}>
                 <a
                   href={href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={me ? "me noopener noreferrer" : "noopener noreferrer"}
                   aria-label={label}
                   title={label}
                   className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-all duration-200 hover:-translate-y-0.5 hover:bg-base hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:translate-y-0"

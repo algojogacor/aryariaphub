@@ -29,10 +29,11 @@ export default function Home() {
   );
   const t = copy[lang];
 
-  /* Keep <html lang> in sync for assistive tech */
+  /* Keep <html lang> and the tab title in sync for assistive tech */
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
-  }, [t.htmlLang]);
+    document.title = t.metaTitle;
+  }, [t.htmlLang, t.metaTitle]);
 
   /* Shareable language: a link like ?lang=id opens the hub in Indonesian.
      The param is applied once, after hydration. */

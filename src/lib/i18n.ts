@@ -66,6 +66,7 @@ export const secondaryMeta: ProductMeta[] = [
 
 export interface Copy {
   htmlLang: string;
+  metaTitle: string;
   skipToContent: string;
   langAnnouncement: Record<Lang, string>;
   toggle: {
@@ -143,6 +144,7 @@ export interface Copy {
 export const copy: Record<Lang, Copy> = {
   en: {
     htmlLang: "en",
+    metaTitle: "aryariap - products by one person",
     skipToContent: "Skip to content",
     langAnnouncement: {
       en: "Language set to English",
@@ -230,6 +232,7 @@ export const copy: Record<Lang, Copy> = {
   },
   id: {
     htmlLang: "id",
+    metaTitle: "aryariap - produk karya satu orang",
     skipToContent: "Lewati ke konten utama",
     langAnnouncement: {
       en: "Bahasa diganti ke Bahasa Inggris",

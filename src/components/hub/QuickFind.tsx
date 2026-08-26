@@ -234,6 +234,9 @@ export function QuickFind({ label, placeholder, empty, escKey, hints, items }: Q
           role="searchbox"
           aria-label={label}
           placeholder={placeholder}
+          autoComplete="off"
+          spellCheck={false}
+          enterKeyHint="go"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);

@@ -13,7 +13,7 @@ export function Grain({ className = "" }: { className?: string }) {
       <filter id="hub-grain">
         <feTurbulence
           type="fractalNoise"
-          baseFrequency="0.72"
+          baseFrequency="1.44"
           numOctaves="3"
           stitchTiles="stitch"
         />

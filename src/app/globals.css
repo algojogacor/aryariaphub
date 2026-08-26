@@ -86,12 +86,60 @@
 
 .grain {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  /* Oversized 2x so the slow drift (max ±10%) never exposes bare
+     edges: worst-case edge stays at -70%/130% of the hero box. The
+     turbulence frequency is scaled to match, so the visible grain
+     size is identical to a snug fit. */
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
   pointer-events: none;
   opacity: 0.18;
   mix-blend-mode: multiply;
+}
+
+/* Idle film-grain drift: translate-only, stepped, compositor-friendly.
+   Applied only when the visitor has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .grain {
+    will-change: transform;
+    animation: hub-grain-shift 9s steps(10) infinite;
+  }
+}
+
+@keyframes hub-grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-4%, -7%);
+  }
+  20% {
+    transform: translate(-10%, 3%);
+  }
+  30% {
+    transform: translate(5%, -10%);
+  }
+  40% {
+    transform: translate(-3%, 10%);
+  }
+  50% {
+    transform: translate(-8%, 5%);
+  }
+  60% {
+    transform: translate(10%, 0);
+  }
+  70% {
+    transform: translate(0, 8%);
+  }
+  80% {
+    transform: translate(2%, 10%);
+  }
+  90% {
+    transform: translate(-6%, 6%);
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -132,6 +180,26 @@
 .scroll-reveal-fallback.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------
+   Card arrival pulse: landing on a product card via its hash (hero
+   shortcuts, PWA manifest shortcuts, shared #links) briefly rings the
+   card in the brand terracotta so the destination is unmistakable.
+   Fill "backwards" only: once finished, hover shadows work as before.
+------------------------------------------------------------------- */
+
+@keyframes hub-target-pulse {
+  from {
+    box-shadow: 0 0 0 3px rgb(194 65 12 / 0.4);
+  }
+  to {
+    box-shadow: 0 0 0 3px rgb(194 65 12 / 0);
+  }
+}
+
+article:target {
+  animation: hub-target-pulse 1.6s ease-out 0.35s backwards;
 }
 
 /* ------------------------------------------------------------------
