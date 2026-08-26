@@ -55,12 +55,13 @@ export function Hero({ copy, shortcuts }: HeroProps) {
 
             <h1
               id="hero-heading"
-              className="font-display text-[clamp(3.4rem,11vw,7rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-ink"
+              tabIndex={-1}
+              className="font-display text-[clamp(3.4rem,11vw,7rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-ink focus:outline-none"
             >
               aryariap<span aria-hidden="true" className="text-action">.</span>
             </h1>
 
-            <p className="mt-7 max-w-[34rem] text-[clamp(1.02rem,2.4vw,1.3rem)] leading-relaxed text-ink/80">
+            <p className="mt-7 max-w-[34rem] text-pretty text-[clamp(1.02rem,2.4vw,1.3rem)] leading-relaxed text-ink/80">
               {copy.lead}
             </p>
 
@@ -107,7 +108,7 @@ export function Hero({ copy, shortcuts }: HeroProps) {
               <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-action uppercase">
                 {copy.noteLabel}
               </p>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/75">
+              <p className="mt-3 text-pretty text-[0.95rem] leading-relaxed text-ink/75">
                 {copy.note}
               </p>
             </div>

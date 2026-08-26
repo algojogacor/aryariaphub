@@ -29,6 +29,7 @@ export function PaletteHint({ ariaLabel }: PaletteHintProps) {
     <button
       type="button"
       aria-label={ariaLabel}
+      aria-keyshortcuts="Control+K Meta+K /"
       title={ariaLabel}
       onClick={() => window.dispatchEvent(new CustomEvent(PALETTE_OPEN_EVENT))}
       className="hidden cursor-pointer items-center gap-1.5 rounded-md border border-ink/15 bg-base px-2 py-1 text-[0.68rem] font-semibold tracking-wide text-ink/50 transition-colors duration-200 hover:border-action/40 hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action active:scale-95 sm:inline-flex"

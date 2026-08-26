@@ -123,7 +123,7 @@ function FeaturedProductCard({
         <>
           <div className="md:col-span-4">{metaBlock}</div>
           <div className="mt-5 md:col-span-8 md:mt-0">
-            <p className="text-[0.98rem] leading-relaxed text-ink/75">
+            <p className="text-pretty text-[0.98rem] leading-relaxed text-ink/75">
               {product.desc}
             </p>
             <div className="mt-6">{actionRow}</div>
@@ -132,7 +132,7 @@ function FeaturedProductCard({
       ) : (
         <>
           {metaBlock}
-          <p className="mt-4 text-[0.98rem] leading-relaxed text-ink/75">
+          <p className="mt-4 text-pretty text-[0.98rem] leading-relaxed text-ink/75">
             {product.desc}
           </p>
           <div className="mt-auto pt-7">{actionRow}</div>
@@ -194,7 +194,7 @@ export function FeaturedProducts({
                 />
                 {label}
               </p>
-              <p className="mt-3 font-display text-[clamp(1.35rem,3vw,1.8rem)] font-medium tracking-tight text-ink italic">
+              <p className="mt-3 text-balance font-display text-[clamp(1.35rem,3vw,1.8rem)] font-medium tracking-tight text-ink italic">
                 {sub}
               </p>
             </div>

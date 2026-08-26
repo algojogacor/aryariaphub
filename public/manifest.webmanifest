@@ -6,6 +6,32 @@
   "display": "standalone",
   "background_color": "#FAFAF7",
   "theme_color": "#FAFAF7",
+  "shortcuts": [
+    {
+      "name": "ForUnair",
+      "short_name": "ForUnair",
+      "description": "Schedules, assignments and campus info for UNAIR students",
+      "url": "/?src=pwa#forunair"
+    },
+    {
+      "name": "KontrakPaham",
+      "short_name": "KontrakPaham",
+      "description": "AI contract analysis in plain language",
+      "url": "/?src=pwa#kontrakpaham"
+    },
+    {
+      "name": "GriyaLapor",
+      "short_name": "GriyaLapor",
+      "description": "Bookkeeping for PPOB agents",
+      "url": "/?src=pwa#griyalapor"
+    },
+    {
+      "name": "VPN aryariap",
+      "short_name": "VPN",
+      "description": "Free WireGuard VPN by request",
+      "url": "/?src=pwa#vpn"
+    }
+  ],
   "icons": [
     {
       "src": "/icon-192.png",

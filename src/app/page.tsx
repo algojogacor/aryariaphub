@@ -12,6 +12,7 @@ import { IdentityBlock } from "@/components/hub/IdentityBlock";
 import { Footer } from "@/components/hub/Footer";
 import { ToastHost } from "@/components/hub/Toast";
 import { QuickFind, type PaletteItem } from "@/components/hub/QuickFind";
+import { BackToTop } from "@/components/hub/BackToTop";
 
 /* Minimal shape of document.startViewTransition (progressive enhancement) */
 interface ViewTransitionCapableDocument extends Document {
@@ -184,6 +185,9 @@ export default function Home() {
       <Footer copy={t.footer} clipboard={t.clipboard} allLinksText={allLinksText} />
 
       <ToastHost />
+
+      {/* Appears after the hero scrolls away; takes you back to the wordmark */}
+      <BackToTop ariaLabel={t.footer.backToTopAria} />
 
       {/* Transient quick finder: summoned by Ctrl K, Cmd K, or "/" */}
       <QuickFind

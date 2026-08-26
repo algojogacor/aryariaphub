@@ -129,6 +129,7 @@ export interface Copy {
     place: string;
     shareAria: string;
     copyAllAria: string;
+    backToTopAria: string;
     aria: {
       instagram: string;
       linkedin: string;
@@ -217,6 +218,7 @@ export const copy: Record<Lang, Copy> = {
       place: "Surabaya",
       shareAria: "Share this page",
       copyAllAria: "Copy all product links",
+      backToTopAria: "Back to top",
       aria: {
         instagram: "aryariap on Instagram",
         linkedin: "aryariap on LinkedIn",
@@ -303,6 +305,7 @@ export const copy: Record<Lang, Copy> = {
       place: "Surabaya",
       shareAria: "Bagikan halaman ini",
       copyAllAria: "Salin semua tautan produk",
+      backToTopAria: "Kembali ke atas",
       aria: {
         instagram: "aryariap di Instagram",
         linkedin: "aryariap di LinkedIn",

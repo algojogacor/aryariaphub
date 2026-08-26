@@ -64,7 +64,7 @@ export function SecondaryProducts({
                     </h3>
                   </span>
 
-                  <p className="min-w-0 flex-1 text-[0.9rem] leading-relaxed text-ink/70">
+                  <p className="min-w-0 flex-1 text-pretty text-[0.9rem] leading-relaxed text-ink/70">
                     {product.desc}
                   </p>
 

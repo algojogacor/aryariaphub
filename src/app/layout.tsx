@@ -24,6 +24,13 @@ export const metadata: Metadata = {
     "A single page listing the products built by Arya Rizky Ardhi Pratama: ForUnair, KontrakPaham, GriyaLapor, and more. Working tools, made in Surabaya.",
   alternates: {
     canonical: "/",
+    /* The hub is bilingual client-side; the Indonesian version is
+       reachable (and shareable) through ?lang=id. */
+    languages: {
+      "en": "/",
+      "id": "/?lang=id",
+      "x-default": "/",
+    },
   },
   keywords: [
     "aryariap",
@@ -164,7 +171,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         className={`${fraunces.variable} ${onest.variable} font-body antialiased bg-base text-ink`}
       >
