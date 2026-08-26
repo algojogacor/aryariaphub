@@ -85,6 +85,14 @@ export interface Copy {
     shortcutsLabel: string;
     shortcutAria: (name: string) => string;
     kbdAria: string;
+    /** time-of-day greeting shown in the hero side note (real WIB clock) */
+    greeting: {
+      morning: string;
+      midday: string;
+      afternoon: string;
+      evening: string;
+      fromPlace: string;
+    };
   };
   featured: {
     label: string;
@@ -182,6 +190,13 @@ export const copy: Record<Lang, Copy> = {
       shortcutsLabel: "Jump to",
       shortcutAria: (name) => `Jump to ${name} on this page`,
       kbdAria: "Open the quick finder (Ctrl K)",
+      greeting: {
+        morning: "Good morning",
+        midday: "Good afternoon",
+        afternoon: "Good afternoon",
+        evening: "Good evening",
+        fromPlace: "from Surabaya",
+      },
     },
     featured: {
       label: "Main products",
@@ -297,6 +312,13 @@ export const copy: Record<Lang, Copy> = {
       shortcutsLabel: "Lompat ke",
       shortcutAria: (name) => `Lompat ke ${name} di halaman ini`,
       kbdAria: "Buka pencarian cepat (Ctrl K)",
+      greeting: {
+        morning: "Selamat pagi",
+        midday: "Selamat siang",
+        afternoon: "Selamat sore",
+        evening: "Selamat malam",
+        fromPlace: "dari Surabaya",
+      },
     },
     featured: {
       label: "Produk utama",

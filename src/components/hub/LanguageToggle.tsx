@@ -23,7 +23,9 @@ export function LanguageToggle({ lang, onLangChange, labels }: LanguageTogglePro
     <div
       role="group"
       aria-label={labels.groupLabel}
-      className="fixed top-4 right-4 z-50 flex items-center gap-1 rounded-full border border-ink/10 bg-base/90 py-1 pr-1.5 pl-3 shadow-[0_2px_10px_-6px_rgb(26_26_26/0.25)] backdrop-blur-sm sm:top-6 sm:right-6"
+      /* Solid base: scrolled content passing under the pill would ghost
+          through a translucent background as mangled text. */
+      className="fixed top-4 right-4 z-50 flex items-center gap-1 rounded-full border border-ink/10 bg-base py-1 pr-1.5 pl-3 shadow-[0_2px_10px_-6px_rgb(26_26_26/0.25)] sm:top-6 sm:right-6"
     >
       <button
         type="button"

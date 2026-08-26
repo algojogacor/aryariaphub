@@ -3,10 +3,13 @@
 import { MapPin } from "lucide-react";
 import { Grain } from "./Grain";
 import { PaletteHint } from "./PaletteHint";
+import { HeroGreeting, type GreetingBucket } from "./HeroGreeting";
 
 interface HeroShortcut {
   id: string;
   name: string;
+  /** editorial index (01..04) shown before the name */
+  index: string;
 }
 
 interface HeroProps {
@@ -19,6 +22,7 @@ interface HeroProps {
     shortcutsLabel: string;
     shortcutAria: (name: string) => string;
     kbdAria: string;
+    greeting: Record<GreetingBucket, string> & { fromPlace: string };
   };
   shortcuts: HeroShortcut[];
 }
@@ -88,8 +92,14 @@ export function Hero({ copy, shortcuts }: HeroProps) {
                     <a
                       href={`#${product.id}`}
                       aria-label={copy.shortcutAria(product.name)}
-                      className="u-grow rounded-sm pb-0.5 text-[0.92rem] font-semibold text-ink/70 transition-colors duration-200 hover:text-action focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-action"
+                      className="u-grow flex items-baseline gap-1.5 rounded-sm pb-0.5 text-[0.92rem] font-semibold text-ink/70 transition-colors duration-200 hover:text-action focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-action"
                     >
+                      <span
+                        aria-hidden="true"
+                        className="font-display text-[0.72rem] font-medium text-ink/30 italic"
+                      >
+                        {product.index}
+                      </span>
                       {product.name}
                     </a>
                   </li>
@@ -111,6 +121,11 @@ export function Hero({ copy, shortcuts }: HeroProps) {
               <p className="mt-3 text-pretty text-[0.95rem] leading-relaxed text-ink/75">
                 {copy.note}
               </p>
+              {/* Letter-style sign-off: greeting follows the real clock in Surabaya */}
+              <HeroGreeting
+                labels={copy.greeting}
+                fromPlace={copy.greeting.fromPlace}
+              />
             </div>
           </aside>
         </div>

@@ -63,7 +63,9 @@ export function MobileCta({
       />
       <div
         ref={barRef}
-        className="mobile-cta invisible opacity-0 translate-y-2 fixed inset-x-4 bottom-4 z-[44] flex items-center gap-2.5 rounded-2xl border border-ink/10 bg-base/95 p-2.5 shadow-[0_14px_40px_-16px_rgb(26_26_26/0.4)] backdrop-blur-sm transition-[opacity,visibility,transform] duration-300 sm:hidden"
+        /* Solid base: content scrolling under the bar would otherwise
+           ghost through the translucent background. */
+        className="mobile-cta invisible opacity-0 translate-y-2 fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-[44] flex items-center gap-2.5 rounded-2xl border border-ink/10 bg-base p-2.5 shadow-[0_14px_40px_-16px_rgb(26_26_26/0.4)] transition-[opacity,visibility,transform] duration-300 sm:hidden"
       >
         <a
           href={primaryHref}

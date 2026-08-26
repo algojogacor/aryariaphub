@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Check, Search } from "lucide-react";
+import { ArrowUpRight, Check, Link2, Search } from "lucide-react";
 import { toast } from "./Toast";
 import { copyText } from "@/lib/clipboard";
 
@@ -16,6 +16,8 @@ export interface PaletteItem {
   /** external url for "open" rows; empty for "copy" rows */
   url: string;
   kind: "open" | "copy";
+  /** on-page anchor id; adds a per-row "copy deep link" action when set */
+  anchorId?: string;
   /** payload for "copy" rows */
   value?: string;
   /** toast message after a successful copy */
@@ -33,6 +35,10 @@ interface QuickFindProps {
     close: string;
   };
   items: PaletteItem[];
+  /** aria-label builder for the per-row deep-link copy buttons */
+  deepLinkAria?: (name: string) => string;
+  /** toast shown after copying a deep link from a row */
+  deepLinkCopied?: string;
 }
 
 /**
@@ -46,7 +52,16 @@ interface QuickFindProps {
  * Rows stay real anchors and buttons (middle-click and cmd-click work);
  * Enter simply clicks the highlighted one.
  */
-export function QuickFind({ label, placeholder, empty, escKey, hints, items }: QuickFindProps) {
+export function QuickFind({
+  label,
+  placeholder,
+  empty,
+  escKey,
+  hints,
+  items,
+  deepLinkAria,
+  deepLinkCopied,
+}: QuickFindProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
@@ -152,6 +167,19 @@ export function QuickFind({ label, placeholder, empty, escKey, hints, items }: Q
       });
       close();
     }
+  }
+
+  /* Per-row deep-link copy: same URL the cards' deep-link buttons copy
+     (origin + #anchor), computed on click so it is correct on every
+     domain. Closes the palette afterwards, like the other copy rows. */
+  function copyDeepLink(anchorId: string) {
+    const url = `${window.location.origin}/#${anchorId}`;
+    copyText(url).then((ok) => {
+      if (ok) {
+        if (deepLinkCopied) toast(deepLinkCopied);
+        close();
+      }
+    });
   }
 
   function onInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -264,35 +292,49 @@ export function QuickFind({ label, placeholder, empty, escKey, hints, items }: Q
               };
 
               return (
-                <li key={item.id}>
+                <li key={item.id} className="flex items-center gap-1">
                   {item.kind === "open" ? (
-                    <a
-                      {...common}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={close}
-                      className={`${rowClass} focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action`}
-                    >
-                      <span className="min-w-0 flex-1 truncate font-display text-[1.02rem] font-semibold tracking-tight text-ink">
-                        {item.name}
-                      </span>
-                      <span className="flex shrink-0 items-center gap-1.5 text-xs text-ink/45">
-                        <span className="hidden sm:inline">{item.domain}</span>
-                        <ArrowUpRight
-                          size={13}
-                          strokeWidth={2.25}
-                          aria-hidden="true"
-                          className={isActive ? "text-action" : "text-interactive"}
-                        />
-                      </span>
-                    </a>
+                    <>
+                      <a
+                        {...common}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={close}
+                        className={`${rowClass} min-w-0 flex-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action`}
+                      >
+                        <span className="min-w-0 flex-1 truncate font-display text-[1.02rem] font-semibold tracking-tight text-ink">
+                          {item.name}
+                        </span>
+                        <span className="flex shrink-0 items-center gap-1.5 text-xs text-ink/45">
+                          <span className="hidden sm:inline">{item.domain}</span>
+                          <ArrowUpRight
+                            size={13}
+                            strokeWidth={2.25}
+                            aria-hidden="true"
+                            className={isActive ? "text-action" : "text-interactive"}
+                          />
+                        </span>
+                      </a>
+                      {item.anchorId && deepLinkAria && deepLinkCopied ? (
+                        <button
+                          type="button"
+                          aria-label={deepLinkAria(item.name)}
+                          title={deepLinkAria(item.name)}
+                          onFocus={() => setActiveIdx(index)}
+                          onClick={() => copyDeepLink(item.anchorId as string)}
+                          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink/35 transition-colors duration-150 hover:bg-surface hover:text-action focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action active:scale-90"
+                        >
+                          <Link2 size={14} strokeWidth={2} aria-hidden="true" />
+                        </button>
+                      ) : null}
+                    </>
                   ) : (
                     <button
                       {...common}
                       type="button"
                       onClick={() => runItem(item)}
-                      className={`${rowClass} focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action`}
+                      className={`${rowClass} w-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action`}
                     >
                       <span className="min-w-0 flex-1 truncate font-display text-[1.02rem] font-semibold tracking-tight text-ink">
                         {item.name}

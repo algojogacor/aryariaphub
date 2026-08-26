@@ -11,6 +11,11 @@
   --color-action: #C2410C;
   --color-interactive: #38BDF8;
   --color-surface: #F0EDE8;
+  /* Hover tone for cards: the 55/45 mix of surface and base in oklab
+     (precomputed, because the CSS compiler cannot fold color-mix() with
+     custom-property arguments). Featured surfaces lighten toward it,
+     base rows tint toward it. Recompute if the palette changes. */
+  --color-hover-tone: #F5F3EF;
 }
 
 @theme inline {
@@ -203,6 +208,37 @@ article:target {
 }
 
 /* ------------------------------------------------------------------
+   Section index numerals (01..04): slide in beside their section as
+   it reveals. Two paths, both descendants of a reveal wrapper:
+   - scroll-timeline: the numeral runs its own view() timeline,
+     slightly ahead of its wrapper's range for a staggered feel
+   - IO fallback: starts shortly after the wrapper gains .is-visible
+   Without JS neither selector matches, so numerals render normally
+   (and the noscript rule already forces the wrappers visible).
+------------------------------------------------------------------- */
+
+@keyframes hub-idx-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.scroll-reveal .hub-idx-num {
+  animation: hub-idx-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 30% entry 90%;
+}
+
+.scroll-reveal-fallback.is-visible .hub-idx-num {
+  animation: hub-idx-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.18s both;
+}
+
+/* ------------------------------------------------------------------
    Card lift - subtle, no glow
 ------------------------------------------------------------------- */
 
@@ -210,12 +246,16 @@ article:target {
   transition:
     transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
     box-shadow 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
-    border-color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+    border-color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .card-lift:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 34px -14px rgb(26 26 26 / 0.22);
+  /* Cards ease toward a shared hover tone: featured surfaces lighten
+     toward the page base, base rows tint slightly toward the surface. */
+  background-color: var(--color-hover-tone);
 }
 
 /* A little weight when the card is pressed, so clicks feel acknowledged */
@@ -419,6 +459,13 @@ article:target {
     animation: none !important;
   }
 
+  /* Numerals settle at their final position on paper */
+  .hub-idx-num {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
   .card-lift {
     box-shadow: none !important;
     break-inside: avoid;
@@ -479,3 +526,5 @@ article:target {
     scroll-behavior: auto !important;
   }
 }
+
+/* recompile nudge */

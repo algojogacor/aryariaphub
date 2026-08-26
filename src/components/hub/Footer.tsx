@@ -60,7 +60,7 @@ export function Footer({ copy, clipboard, allLinksText }: FooterProps) {
   ];
 
   return (
-    <footer className="mt-auto border-t border-ink/10 bg-surface">
+    <footer className="mt-auto border-t border-ink/10 bg-surface pb-[env(safe-area-inset-bottom,0px)]">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-10">
         <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-ink">

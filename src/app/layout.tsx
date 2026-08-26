@@ -19,7 +19,11 @@ const onest = Onest({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryariap.my.id"),
-  title: "aryariap - products by one person",
+  /* No static `title` here: the document <title> is rendered by the page
+     component so it can follow the language toggle. React owns it as part
+     of the tree (React 19 hoists it into <head>), which means it cannot
+     be clobbered by a static metadata title on re-renders. The server
+     still emits the English title for crawlers. */
   description:
     "A single page listing the products built by Arya Rizky Ardhi Pratama: ForUnair, KontrakPaham, GriyaLapor, and more. Working tools, made in Surabaya.",
   alternates: {
@@ -85,6 +89,10 @@ export const viewport: Viewport = {
   themeColor: "#FAFAF7",
   width: "device-width",
   initialScale: 1,
+  /* Needed for env(safe-area-inset-*) to report real values when the
+     hub runs as an installed PWA (footer + mobile CTA already account
+     for the insets). */
+  viewportFit: "cover",
 };
 
 /* Factual structured data: the person behind the page and the list of products */

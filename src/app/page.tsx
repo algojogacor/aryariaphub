@@ -30,11 +30,13 @@ export default function Home() {
   );
   const t = copy[lang];
 
-  /* Keep <html lang> and the tab title in sync for assistive tech */
+  /* Keep <html lang> in sync for assistive tech. The tab title is NOT set
+     here: React owns the <title> element rendered in the tree below, and an
+     imperative document.title write would be clobbered whenever React
+     re-asserts the tree title (e.g. the language-snapshot re-render). */
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
-    document.title = t.metaTitle;
-  }, [t.htmlLang, t.metaTitle]);
+  }, [t.htmlLang]);
 
   /* Shareable language: a link like ?lang=id opens the hub in Indonesian.
      The param is applied once, after hydration. */
@@ -98,6 +100,7 @@ export default function Home() {
   const shortcuts = [...featuredMeta, ...secondaryMeta].map((meta) => ({
     id: meta.id,
     name: meta.name,
+    index: meta.index,
   }));
 
   /* Plain-text directory of every product: what the copy-all buttons
@@ -115,6 +118,8 @@ export default function Home() {
       domain: product.domain,
       url: product.url,
       kind: "open" as const,
+      /* on-page anchor: adds the per-row "copy deep link" action */
+      anchorId: product.id,
     })),
     {
       id: "portfolio",
@@ -145,6 +150,12 @@ export default function Home() {
 
   return (
     <div className="flex min-h-svh flex-col bg-base font-body text-ink">
+      {/* Tab title follows the language toggle. Rendered in the tree so
+          React 19 hoists it into <head> and keeps it authoritative: the
+          server sends the English title, and switching languages swaps it
+          natively without fighting an imperative write. */}
+      <title>{t.metaTitle}</title>
+
       {/* Keyboard users can jump past the hero straight to the directory */}
       <a
         href="#main"
@@ -216,6 +227,8 @@ export default function Home() {
         escKey={t.palette.escKey}
         hints={t.palette.hints}
         items={paletteItems}
+        deepLinkAria={t.footer.copyDeepLinkAria}
+        deepLinkCopied={t.footer.deepLinkCopied}
       />
     </div>
   );

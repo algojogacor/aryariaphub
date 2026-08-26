@@ -70,7 +70,7 @@ function FeaturedProductCard({
               aria-hidden="true"
               className={`inline-block h-1 w-9 rounded-full transition-all duration-500 ease-out group-hover:w-14 ${accentClasses(product.accent)}`}
             />
-            <span className="font-display text-lg font-medium text-ink/35 italic transition-colors duration-500 group-hover:text-ink/60">
+            <span className="hub-idx-num font-display text-lg font-medium text-ink/35 italic transition-colors duration-500 group-hover:text-ink/60">
               {product.index}
             </span>
           </span>
@@ -241,7 +241,7 @@ export function FeaturedProducts({
               >
                 <span
                   aria-hidden="true"
-                  className="font-display text-base font-medium italic tracking-[0] text-ink/30 normal-case"
+                  className="hub-idx-num font-display text-base font-medium italic tracking-[0] text-ink/30 normal-case"
                 >
                   01
                 </span>

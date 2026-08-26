@@ -22,7 +22,7 @@ export function IdentityBlock({ label, aria }: IdentityBlockProps) {
             aria-hidden="true"
             className="mb-6 flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-ink/45 uppercase sm:text-xs"
           >
-            <span className="font-display text-base font-medium italic tracking-[0] text-ink/30 normal-case">
+            <span className="hub-idx-num font-display text-base font-medium italic tracking-[0] text-ink/30 normal-case">
               03
             </span>
             <span className="inline-block h-2 w-2 rotate-45 bg-ink/30" />
