@@ -1,0 +1,216 @@
+/**
+ * All copy for the aryariap product hub, in English (EN) and Indonesian (ID).
+ * Product metadata (names, URLs, tags) lives in `featuredMeta` / `secondaryMeta`
+ * and stays identical across languages; descriptions and UI strings switch.
+ */
+
+export type Lang = "en" | "id";
+
+export interface ProductMeta {
+  id: string;
+  name: string;
+  url: string;
+  domain: string;
+  tags: string;
+  index: string;
+  accent: "action" | "interactive";
+}
+
+export const featuredMeta: ProductMeta[] = [
+  {
+    id: "forunair",
+    name: "ForUnair",
+    url: "https://unair.aryariap.my.id",
+    domain: "unair.aryariap.my.id",
+    tags: "Productivity · Campus",
+    index: "01",
+    accent: "action",
+  },
+  {
+    id: "kontrakpaham",
+    name: "KontrakPaham",
+    url: "https://kontrakpaham.aryariap.my.id",
+    domain: "kontrakpaham.aryariap.my.id",
+    tags: "Legal-tech · AI",
+    index: "02",
+    accent: "interactive",
+  },
+  {
+    id: "griyalapor",
+    name: "GriyaLapor",
+    url: "https://griyalapor.aryariap.my.id",
+    domain: "griyalapor.aryariap.my.id",
+    tags: "Finance · PPOB",
+    index: "03",
+    accent: "action",
+  },
+];
+
+export const secondaryMeta: ProductMeta[] = [
+  {
+    id: "vpn",
+    name: "VPN aryariap",
+    url: "https://vpn.aryariap.my.id",
+    domain: "vpn.aryariap.my.id",
+    tags: "Infrastructure · VPN",
+    index: "04",
+    accent: "interactive",
+  },
+];
+
+export interface Copy {
+  htmlLang: string;
+  toggle: {
+    groupLabel: string;
+    english: string;
+    indonesian: string;
+    ariaEnglish: string;
+    ariaIndonesian: string;
+  };
+  hero: {
+    eyebrow: string;
+    lead: string;
+    meta: string;
+    noteLabel: string;
+    note: string;
+  };
+  featured: {
+    label: string;
+    sub: string;
+    desc: Record<string, string>;
+    visitAria: (name: string, domain: string) => string;
+  };
+  secondary: {
+    label: string;
+    sub: string;
+    desc: Record<string, string>;
+    visitAria: (name: string, domain: string) => string;
+  };
+  identity: {
+    label: string;
+    aria: string;
+  };
+  footer: {
+    name: string;
+    year: string;
+    place: string;
+    aria: {
+      instagram: string;
+      linkedin: string;
+      github: string;
+      whatsapp: string;
+      email: string;
+    };
+  };
+}
+
+export const copy: Record<Lang, Copy> = {
+  en: {
+    htmlLang: "en",
+    toggle: {
+      groupLabel: "Language",
+      english: "EN",
+      indonesian: "ID",
+      ariaEnglish: "Switch to English",
+      ariaIndonesian: "Switch to Indonesian",
+    },
+    hero: {
+      eyebrow: "Products by Arya Rizky Ardhi Pratama",
+      lead: "Working products, built by one person in Surabaya. Each one started as a problem I ran into myself. Pick what you need, go straight to it.",
+      meta: "Law student and indie developer · Surabaya, Indonesia",
+      noteLabel: "Why this page exists",
+      note: "Every link here points to a live product I built and still run. If one fits, use it. The portfolio tells you the rest.",
+    },
+    featured: {
+      label: "Main products",
+      sub: "Three tools, all running today.",
+      desc: {
+        forunair:
+          "An app for UNAIR students across faculties. It runs on web and Android, putting class schedules, assignments, campus info, and academic reminders in one place. The Android download goes through the web version first.",
+        kontrakpaham:
+          "An AI-powered contract analysis tool for everyday Indonesians. Upload a contract, get a plain-language breakdown of risky clauses before you sign.",
+        griyalapor:
+          "A bookkeeping app for PPOB agents. Log transactions, track income, and manage daily reports in one place.",
+      },
+      visitAria: (name, domain) => `Visit ${name} at ${domain}`,
+    },
+    secondary: {
+      label: "Everything else",
+      sub: "One more, kept small on purpose.",
+      desc: {
+        vpn: "A free WireGuard VPN you can access by request. Fast and private. Not open to everyone, but open to ask.",
+      },
+      visitAria: (name, domain) => `Visit ${name} at ${domain}`,
+    },
+    identity: {
+      label: "Built by one person",
+      aria: "Open the portfolio of Arya Rizky Ardhi Pratama",
+    },
+    footer: {
+      name: "aryariap",
+      year: "2025",
+      place: "Surabaya",
+      aria: {
+        instagram: "aryariap on Instagram",
+        linkedin: "aryariap on LinkedIn",
+        github: "aryariap on GitHub",
+        whatsapp: "Chat with aryariap on WhatsApp",
+        email: "Email aryariap",
+      },
+    },
+  },
+  id: {
+    htmlLang: "id",
+    toggle: {
+      groupLabel: "Bahasa",
+      english: "EN",
+      indonesian: "ID",
+      ariaEnglish: "Ganti ke Bahasa Inggris",
+      ariaIndonesian: "Ganti ke Bahasa Indonesia",
+    },
+    hero: {
+      eyebrow: "Produk karya Arya Rizky Ardhi Pratama",
+      lead: "Produk yang berjalan, dibuat satu orang di Surabaya. Tiap produk berawal dari masalah yang saya alami sendiri. Pilih yang kamu butuh, langsung pakai.",
+      meta: "Mahasiswa hukum dan indie developer · Surabaya, Indonesia",
+      noteLabel: "Kenapa halaman ini ada",
+      note: "Tiap tautan di sini mengarah ke produk yang saya buat dan masih saya jalankan. Kalau ada yang cocok, pakai. Sisanya ada di portofolio.",
+    },
+    featured: {
+      label: "Produk utama",
+      sub: "Tiga tools, semuanya berjalan hari ini.",
+      desc: {
+        forunair:
+          "Aplikasi untuk mahasiswa UNAIR lintas fakultas. Tersedia di web dan Android, satu tempat untuk jadwal kuliah, tugas, info kampus, dan pengingat akademik. Unduh Android lewat versi web terlebih dulu.",
+        kontrakpaham:
+          "Tools analisis kontrak berbasis AI untuk masyarakat umum Indonesia. Upload kontrak, dapatkan penjelasan risiko klausul dalam bahasa yang mudah dimengerti sebelum tanda tangan.",
+        griyalapor:
+          "Aplikasi pencatatan keuangan untuk agen PPOB. Catat transaksi, pantau pemasukan, dan kelola laporan harian dalam satu tempat.",
+      },
+      visitAria: (name, domain) => `Buka ${name} di ${domain}`,
+    },
+    secondary: {
+      label: "Sisanya",
+      sub: "Satu lagi, sengaja dibuat kecil.",
+      desc: {
+        vpn: "WireGuard VPN gratis berbasis permohonan. Cepat dan aman. Tidak terbuka untuk semua orang, tapi bisa diminta.",
+      },
+      visitAria: (name, domain) => `Buka ${name} di ${domain}`,
+    },
+    identity: {
+      label: "Dibuat oleh satu orang",
+      aria: "Buka portofolio Arya Rizky Ardhi Pratama",
+    },
+    footer: {
+      name: "aryariap",
+      year: "2025",
+      place: "Surabaya",
+      aria: {
+        instagram: "aryariap di Instagram",
+        linkedin: "aryariap di LinkedIn",
+        github: "aryariap di GitHub",
+        whatsapp: "Chat dengan aryariap di WhatsApp",
+        email: "Email aryariap",
+      },
+    },
+  },
+};

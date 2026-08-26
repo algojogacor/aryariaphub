@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   aryariap product hub - design tokens
+   Warm, personal, editorial. No gradients, no glow.
+------------------------------------------------------------------- */
+
+:root {
+  --color-base: #FAFAF7;
+  --color-text: #1A1A1A;
+  --color-action: #C2410C;
+  --color-interactive: #38BDF8;
+  --color-surface: #F0EDE8;
+}
+
+@theme inline {
+  --color-base: var(--color-base);
+  --color-ink: var(--color-text);
+  --color-action: var(--color-action);
+  --color-interactive: var(--color-interactive);
+  --color-surface: var(--color-surface);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-text);
+    font-family: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--color-action);
+    color: #fff;
+  }
+
+  /* quiet, consistent focus ring */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Grain texture (SVG feTurbulence) - used on the hero only
+------------------------------------------------------------------- */
+
+.grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveal
+   Primary: CSS scroll-driven animation (animation-timeline: view())
+   Fallback: IntersectionObserver toggles .is-visible (see Reveal.tsx)
+------------------------------------------------------------------- */
+
+@keyframes hub-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  animation: hub-reveal-up linear both;
+  animation-timeline: view();
+  /* Completes exactly when the element is fully inside the viewport,
+     so the last element on the page always finishes its reveal. */
+  animation-range: entry 0% entry 100%;
+}
+
+.scroll-reveal-fallback {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-fallback.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------
+   Card lift - subtle, no glow
+------------------------------------------------------------------- */
+
+.card-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px -14px rgb(26 26 26 / 0.22);
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: everything settles instantly
+------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal-fallback {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .card-lift,
+  .card-lift:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}

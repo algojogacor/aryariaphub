@@ -1,0 +1,79 @@
+"use client";
+
+import { Instagram, Linkedin, Github, MessageCircle, Mail } from "lucide-react";
+
+interface FooterProps {
+  copy: {
+    name: string;
+    year: string;
+    place: string;
+    aria: {
+      instagram: string;
+      linkedin: string;
+      github: string;
+      whatsapp: string;
+      email: string;
+    };
+  };
+}
+
+interface SocialLink {
+  href: string;
+  label: string;
+  icon: React.ComponentType<{
+    size?: number;
+    strokeWidth?: number;
+    className?: string;
+    "aria-hidden"?: boolean;
+  }>;
+}
+
+/**
+ * Minimal footer: the name, the year, and the socials.
+ * Sits flush at the bottom of the page (mt-auto on the sticky layout).
+ */
+export function Footer({ copy }: FooterProps) {
+  const socials: SocialLink[] = [
+    { href: "https://instagram.com/aryariap", label: copy.aria.instagram, icon: Instagram },
+    { href: "https://linkedin.com/in/aryariap", label: copy.aria.linkedin, icon: Linkedin },
+    { href: "https://github.com/aryariap", label: copy.aria.github, icon: Github },
+    { href: "https://wa.me/62xxxxxxxxxx", label: copy.aria.whatsapp, icon: MessageCircle },
+    { href: "mailto:hello@aryariap.my.id", label: copy.aria.email, icon: Mail },
+  ];
+
+  return (
+    <footer className="mt-auto border-t border-ink/10 bg-surface">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-10">
+        <div className="flex items-baseline gap-x-3 gap-y-1 flex-wrap">
+          <span className="font-display text-xl font-semibold tracking-tight text-ink">
+            {copy.name}
+          </span>
+          <span className="text-sm text-ink/50">{copy.year}</span>
+          <span aria-hidden="true" className="text-ink/25 hidden sm:inline">
+            ·
+          </span>
+          <span className="text-sm text-ink/50">{copy.place}</span>
+        </div>
+
+        <nav aria-label="Social links">
+          <ul className="flex flex-wrap items-center gap-1.5">
+            {socials.map(({ href, label, icon: Icon }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-ink/55 transition-colors duration-200 hover:bg-base hover:text-action"
+                >
+                  <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  );
+}
