@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 /* ------------------------------------------------------------------
    aryariap product hub - design tokens
-   Warm, personal, editorial. No gradients, no glow.
+   Warm, personal, editorial.
 ------------------------------------------------------------------- */
 
 :root {
@@ -11,11 +13,17 @@
   --color-action: #C2410C;
   --color-interactive: #38BDF8;
   --color-surface: #F0EDE8;
-  /* Hover tone for cards: the 55/45 mix of surface and base in oklab
-     (precomputed, because the CSS compiler cannot fold color-mix() with
-     custom-property arguments). Featured surfaces lighten toward it,
-     base rows tint toward it. Recompute if the palette changes. */
+  /* Hover tone for cards: the 55/45 mix of surface and base in oklab */
   --color-hover-tone: #F5F3EF;
+}
+
+.dark {
+  --color-base: #1A1512;
+  --color-text: #EDE8E1;
+  --color-action: #F97316;
+  --color-interactive: #38BDF8;
+  --color-surface: #25201C;
+  --color-hover-tone: #2E2722;
 }
 
 @theme inline {
@@ -40,6 +48,7 @@
     background-color: var(--color-base);
     color: var(--color-text);
     font-family: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   /* Fraunces renders its display cut at large sizes */
@@ -58,6 +67,10 @@
     scrollbar-color: rgb(26 26 26 / 0.25) transparent;
   }
 
+  .dark * {
+    scrollbar-color: rgb(237 232 225 / 0.25) transparent;
+  }
+
   ::-webkit-scrollbar {
     width: 10px;
   }
@@ -72,8 +85,18 @@
     border: 2px solid var(--color-base);
   }
 
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: rgb(237 232 225 / 0.2);
+    border-radius: 8px;
+    border: 2px solid var(--color-base);
+  }
+
   ::-webkit-scrollbar-thumb:hover {
     background-color: rgb(26 26 26 / 0.35);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(237 232 225 / 0.35);
   }
 
   /* quiet, consistent focus ring */
@@ -91,10 +114,6 @@
 
 .grain {
   position: absolute;
-  /* Oversized 2x so the slow drift (max ±10%) never exposes bare
-     edges: worst-case edge stays at -70%/130% of the hero box. The
-     turbulence frequency is scaled to match, so the visible grain
-     size is identical to a snug fit. */
   top: -50%;
   left: -50%;
   width: 200%;
@@ -102,6 +121,11 @@
   pointer-events: none;
   opacity: 0.18;
   mix-blend-mode: multiply;
+}
+
+.dark .grain {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
 }
 
 /* Idle film-grain drift: translate-only, stepped, compositor-friendly.
@@ -258,10 +282,18 @@ article:target {
   background-color: var(--color-hover-tone);
 }
 
+.dark .card-lift:hover {
+  box-shadow: 0 16px 36px -14px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(237 232 225 / 0.08);
+}
+
 /* A little weight when the card is pressed, so clicks feel acknowledged */
 .card-lift:active {
   transform: translateY(-1px);
   box-shadow: 0 8px 20px -12px rgb(26 26 26 / 0.2);
+}
+
+.dark .card-lift:active {
+  box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.4);
 }
 
 /* ------------------------------------------------------------------
@@ -394,6 +426,12 @@ article:target {
   font-weight: 600;
   line-height: 1.4;
   color: rgb(26 26 26 / 0.55);
+}
+
+.dark .qf-kbd {
+  border-color: rgb(237 232 225 / 0.2);
+  background: var(--color-surface);
+  color: rgb(237 232 225 / 0.7);
 }
 
 /* ------------------------------------------------------------------

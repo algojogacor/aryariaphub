@@ -5,6 +5,8 @@ import { flushSync } from "react-dom";
 import { copy, featuredMeta, secondaryMeta, type Lang } from "@/lib/i18n";
 import { langStore, parseLang } from "@/lib/lang-store";
 import { LanguageToggle } from "@/components/hub/LanguageToggle";
+import { DarkModeToggle } from "@/components/hub/DarkModeToggle";
+import { ThemeInit } from "@/components/hub/ThemeInit";
 import { Hero } from "@/components/hub/Hero";
 import { FeaturedProducts } from "@/components/hub/FeaturedProducts";
 import { SecondaryProducts } from "@/components/hub/SecondaryProducts";
@@ -16,7 +18,7 @@ import { BackToTop } from "@/components/hub/BackToTop";
 import { MobileCta } from "@/components/hub/MobileCta";
 
 /* Minimal shape of document.startViewTransition (progressive enhancement) */
-interface ViewTransitionCapableDocument extends Document {
+interface ViewTransitionCapableDocument {
   startViewTransition?: (callback: () => void) => unknown;
 }
 
@@ -131,10 +133,10 @@ export default function Home() {
     {
       id: "email",
       name: t.palette.emailRow,
-      domain: "hello@aryariap.my.id",
+      domain: "aryarizkyardhipratama@gmail.com",
       url: "",
       kind: "copy" as const,
-      value: "hello@aryariap.my.id",
+      value: "aryarizkyardhipratama@gmail.com",
       successMessage: t.clipboard.emailCopied,
     },
     {
@@ -150,6 +152,8 @@ export default function Home() {
 
   return (
     <div className="flex min-h-svh flex-col bg-base font-body text-ink">
+      <ThemeInit />
+
       {/* Tab title follows the language toggle. Rendered in the tree so
           React 19 hoists it into <head> and keeps it authoritative: the
           server sends the English title, and switching languages swaps it
@@ -164,7 +168,15 @@ export default function Home() {
         {t.skipToContent}
       </a>
 
-      <LanguageToggle lang={lang} onLangChange={handleLangChange} labels={t.toggle} />
+      {/* Top right action controls: dark mode + language toggle */}
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-2 sm:top-6 sm:right-6">
+        <DarkModeToggle
+          ariaLabel={t.toggle.themeToggleAria}
+          lightLabel={t.toggle.themeLightAria}
+          darkLabel={t.toggle.themeDarkAria}
+        />
+        <LanguageToggle lang={lang} onLangChange={handleLangChange} labels={t.toggle} />
+      </div>
 
       {/* Screen-reader feedback after switching languages */}
       <span role="status" aria-live="polite" className="sr-only">

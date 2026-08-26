@@ -95,7 +95,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-/* Factual structured data: the person behind the page and the list of products */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -104,7 +103,7 @@ const jsonLd = {
       name: "Arya Rizky Ardhi Pratama",
       alternateName: "aryariap",
       url: "https://portfolio.aryariap.my.id",
-      email: "mailto:hello@aryariap.my.id",
+      email: "mailto:aryarizkyardhipratama@gmail.com",
       homeLocation: {
         "@type": "Place",
         address: {
@@ -115,9 +114,9 @@ const jsonLd = {
       },
       knowsAbout: ["Law", "Web development"],
       sameAs: [
-        "https://instagram.com/aryariap",
-        "https://linkedin.com/in/aryariap",
-        "https://github.com/aryariap",
+        "https://instagram.com/aryarizky04",
+        "https://www.linkedin.com/in/aryarizkyardhipratama/",
+        "https://github.com/algojogacor",
       ],
     },
     {
@@ -180,7 +179,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body
+        suppressHydrationWarning
         className={`${fraunces.variable} ${onest.variable} font-body antialiased bg-base text-ink`}
       >
         {/* Without JS, scroll-reveal elements would stay hidden. Show them. */}

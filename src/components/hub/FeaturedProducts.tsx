@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { ProductMeta } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
@@ -59,6 +60,36 @@ function FeaturedProductCard({
   variant = "tall",
 }: FeaturedProductCardProps) {
   const isWide = variant === "wide";
+
+  const thumbnailZone = product.thumbnail ? (
+    <div
+      className={`relative overflow-hidden ${
+        isWide
+          ? "-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 md:-mx-9 md:-mt-9 mb-6 sm:mb-7 h-44 sm:h-52 md:h-60 rounded-t-2xl md:col-span-12"
+          : "-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 h-40 sm:h-48 rounded-t-2xl"
+      }`}
+    >
+      <Image
+        src={product.thumbnail}
+        alt=""
+        fill
+        placeholder={product.blurDataUrl ? "blur" : "empty"}
+        blurDataURL={product.blurDataUrl}
+        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+        sizes={
+          isWide
+            ? "(max-width: 768px) 100vw, 1200px"
+            : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+        }
+        aria-hidden="true"
+      />
+      {/* Subtle gradient fade at bottom into card surface color */}
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-surface via-surface/30 to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
+    </div>
+  ) : null;
 
   const metaBlock = (
     <>
@@ -151,13 +182,14 @@ function FeaturedProductCard({
       {/* Top accent bar: grows wider on hover, in the card's accent tone */}
       <span
         aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.18] transition-transform duration-500 ease-out group-hover:scale-x-100 ${accentClasses(product.accent)}`}
+        className={`absolute inset-x-0 top-0 h-1 z-10 origin-left scale-x-[0.18] transition-transform duration-500 ease-out group-hover:scale-x-100 ${accentClasses(product.accent)}`}
       />
 
       <span className="sr-only">{statusBadge}</span>
 
       {isWide ? (
         <>
+          {thumbnailZone}
           <div className="md:col-span-4">
             {metaBlock}
             {statsBlock}
@@ -171,6 +203,7 @@ function FeaturedProductCard({
         </>
       ) : (
         <>
+          {thumbnailZone}
           {metaBlock}
           <p className="mt-4 text-pretty text-[0.98rem] leading-relaxed text-ink/75">
             {product.desc}

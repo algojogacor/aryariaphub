@@ -16,6 +16,8 @@ export interface ProductMeta {
   accent: "action" | "interactive";
   /** Lucide icon name for the product glyph */
   glyph: "graduation-cap" | "scale" | "receipt" | "shield";
+  thumbnail?: string;
+  blurDataUrl?: string;
 }
 
 export const featuredMeta: ProductMeta[] = [
@@ -28,6 +30,9 @@ export const featuredMeta: ProductMeta[] = [
     index: "01",
     accent: "action",
     glyph: "graduation-cap",
+    thumbnail: "/thumb-forunair-v5.webp",
+    blurDataUrl:
+      "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAgCdASoUAAsAPzmIulQvKSWjMAgB4CcJaQAAetCIAAD+7Xjoyu+UdYMTHuAAAAA=",
   },
   {
     id: "kontrakpaham",
@@ -38,6 +43,9 @@ export const featuredMeta: ProductMeta[] = [
     index: "02",
     accent: "interactive",
     glyph: "scale",
+    thumbnail: "/thumb-kontrakpaham-v2.webp",
+    blurDataUrl:
+      "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoUAAsAPzmGuVOvKSWisAgB4CcJZwDA3C0TF+6iyAAA/uyu6Wa3z3LDItmINo8mlzcq0sN3AgOzsAAA",
   },
   {
     id: "griyalapor",
@@ -48,6 +56,9 @@ export const featuredMeta: ProductMeta[] = [
     index: "03",
     accent: "action",
     glyph: "receipt",
+    thumbnail: "/thumb-griyalapor-v5.webp",
+    blurDataUrl:
+      "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoUAAsAPzmGulOvKSWisAgB4CcJQBahH+Bib3dX+NPPSMIA/tRPuw7dHalgiGq4VBWnmorABWtgENDTsIpPccdA7RKWAA==",
   },
 ];
 
@@ -75,6 +86,9 @@ export interface Copy {
     indonesian: string;
     ariaEnglish: string;
     ariaIndonesian: string;
+    themeToggleAria: string;
+    themeLightAria: string;
+    themeDarkAria: string;
   };
   hero: {
     eyebrow: string;
@@ -155,6 +169,8 @@ export interface Copy {
     /** small label on the LocalTime live dot */
     liveLabel: string;
     updatedLabel: string;
+    privacyPolicy: string;
+    termsOfService: string;
     aria: {
       instagram: string;
       linkedin: string;
@@ -180,6 +196,9 @@ export const copy: Record<Lang, Copy> = {
       indonesian: "ID",
       ariaEnglish: "Switch to English",
       ariaIndonesian: "Switch to Indonesian",
+      themeToggleAria: "Toggle dark mode",
+      themeLightAria: "Switch to light theme",
+      themeDarkAria: "Switch to dark theme",
     },
     hero: {
       eyebrow: "Products by Arya Rizky Ardhi Pratama",
@@ -279,12 +298,14 @@ export const copy: Record<Lang, Copy> = {
       deepLinkCopied: "Card link copied",
       liveLabel: "Live",
       updatedLabel: "Updated Aug 2026",
+      privacyPolicy: "Privacy Policy",
+      termsOfService: "Terms of Service",
       aria: {
-        instagram: "aryariap on Instagram",
-        linkedin: "aryariap on LinkedIn",
-        github: "aryariap on GitHub",
-        whatsapp: "Chat with aryariap on WhatsApp",
-        email: "Email aryariap",
+        instagram: "aryarizky04 on Instagram",
+        linkedin: "Arya Rizky Ardhi Pratama on LinkedIn",
+        github: "algojogacor on GitHub",
+        whatsapp: "Chat with Arya on WhatsApp",
+        email: "Email Arya",
       },
     },
   },
@@ -302,6 +323,9 @@ export const copy: Record<Lang, Copy> = {
       indonesian: "ID",
       ariaEnglish: "Ganti ke Bahasa Inggris",
       ariaIndonesian: "Ganti ke Bahasa Indonesia",
+      themeToggleAria: "Ganti tema gelap",
+      themeLightAria: "Ganti ke tema terang",
+      themeDarkAria: "Ganti ke tema gelap",
     },
     hero: {
       eyebrow: "Produk karya Arya Rizky Ardhi Pratama",
@@ -401,12 +425,14 @@ export const copy: Record<Lang, Copy> = {
       deepLinkCopied: "Tautan kartu disalin",
       liveLabel: "Langsung",
       updatedLabel: "Diperbarui Agu 2026",
+      privacyPolicy: "Kebijakan Privasi",
+      termsOfService: "Syarat & Ketentuan",
       aria: {
-        instagram: "aryariap di Instagram",
-        linkedin: "aryariap di LinkedIn",
-        github: "aryariap di GitHub",
-        whatsapp: "Chat dengan aryariap di WhatsApp",
-        email: "Email aryariap",
+        instagram: "aryarizky04 di Instagram",
+        linkedin: "Arya Rizky Ardhi Pratama di LinkedIn",
+        github: "algojogacor di GitHub",
+        whatsapp: "Chat dengan Arya di WhatsApp",
+        email: "Email Arya",
       },
     },
   },
