@@ -41,12 +41,12 @@ export function Hero({ copy, shortcuts }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden"
     >
       <Grain />
 
-      <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-16 sm:px-8 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-32">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <div className="relative mx-auto w-full max-w-6xl px-5 pt-20 pb-14 sm:px-8 sm:pt-24 sm:pb-18 lg:py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8 lg:items-center">
           {/* Wordmark and lead */}
           <div className="lg:col-span-7">
             <p className="mb-5 flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.22em] text-ink/55 uppercase sm:text-xs">
@@ -108,8 +108,8 @@ export function Hero({ copy, shortcuts }: HeroProps) {
             </nav>
           </div>
 
-          {/* Side note, offset lower for an editorial stagger */}
-          <aside className="lg:col-span-4 lg:col-start-9 lg:mt-28">
+          {/* Side note, offset slightly for editorial balance */}
+          <aside className="lg:col-span-4 lg:col-start-9 lg:mt-6">
             <div className="relative rounded-lg border border-ink/10 bg-surface p-6 sm:p-7">
               <span
                 aria-hidden="true"
