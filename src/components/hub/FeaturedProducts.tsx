@@ -15,6 +15,7 @@ interface FeaturedProductCardProps {
   visitAria: string;
   copyAria: string;
   copiedMessage: string;
+  statusBadge: string;
   variant?: "tall" | "wide";
 }
 
@@ -32,6 +33,7 @@ function FeaturedProductCard({
   visitAria,
   copyAria,
   copiedMessage,
+  statusBadge,
   variant = "tall",
 }: FeaturedProductCardProps) {
   const isWide = variant === "wide";
@@ -51,8 +53,17 @@ function FeaturedProductCard({
             </span>
           </span>
         </span>
-        <span className="rounded-lg border border-ink/10 bg-base px-2.5 py-1 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-ink/60 transition-colors duration-200 group-hover:border-ink/20 group-hover:text-ink/80">
-          {product.tags}
+        <span className="flex items-center gap-2">
+          <span className="flex items-center gap-1.5 rounded-lg border border-ink/10 bg-base px-2.5 py-1 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-ink/60 transition-colors duration-200 group-hover:border-ink/20 group-hover:text-ink/80">
+            <span
+              aria-hidden="true"
+              className="relative flex h-1.5 w-1.5"
+            >
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/50 [animation-duration:2.4s]"></span>
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+            </span>
+            {product.tags}
+          </span>
         </span>
       </div>
 
@@ -96,10 +107,18 @@ function FeaturedProductCard({
   return (
     <article
       id={product.id}
-      className={`card-lift group relative flex h-full scroll-mt-24 flex-col rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8 ${
+      className={`card-lift group relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8 ${
         isWide ? "md:grid md:grid-cols-12 md:items-center md:gap-8 md:p-9" : ""
       }`}
     >
+      {/* Top accent bar: grows wider on hover, in the card's accent tone */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.18] transition-transform duration-500 ease-out group-hover:scale-x-100 ${accentClasses(product.accent)}`}
+      />
+
+      <span className="sr-only">{statusBadge}</span>
+
       {isWide ? (
         <>
           <div className="md:col-span-4">{metaBlock}</div>
@@ -139,6 +158,7 @@ interface FeaturedProductsProps {
   visitAria: (name: string, domain: string) => string;
   copyAria: (name: string) => string;
   copiedMessage: string;
+  statusBadge: string;
 }
 
 /**
@@ -154,6 +174,7 @@ export function FeaturedProducts({
   visitAria,
   copyAria,
   copiedMessage,
+  statusBadge,
 }: FeaturedProductsProps) {
   const [forUnair, kontrakPaham, griyaLapor] = products;
 
@@ -161,15 +182,31 @@ export function FeaturedProducts({
     <section aria-labelledby="featured-heading" className="border-t border-ink/10">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
-          <div className="mb-10 sm:mb-14">
-            <p
-              id="featured-heading"
-              className="text-[0.7rem] font-semibold tracking-[0.22em] text-action uppercase sm:text-xs"
-            >
-              {label}
-            </p>
-            <p className="mt-3 font-display text-[clamp(1.35rem,3vw,1.8rem)] font-medium tracking-tight text-ink italic">
-              {sub}
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-14">
+            <div>
+              <p
+                id="featured-heading"
+                className="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-action uppercase sm:text-xs"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-2 w-2 rotate-45 bg-action"
+                />
+                {label}
+              </p>
+              <p className="mt-3 font-display text-[clamp(1.35rem,3vw,1.8rem)] font-medium tracking-tight text-ink italic">
+                {sub}
+              </p>
+            </div>
+            <p className="flex items-center gap-2 text-sm text-ink/45">
+              <span
+                aria-hidden="true"
+                className="relative flex h-2 w-2"
+              >
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/50 [animation-duration:2.4s]"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600"></span>
+              </span>
+              {statusBadge}
             </p>
           </div>
         </Reveal>
@@ -181,6 +218,7 @@ export function FeaturedProducts({
               visitAria={visitAria(forUnair.name, forUnair.domain)}
               copyAria={copyAria(forUnair.name)}
               copiedMessage={copiedMessage}
+              statusBadge={statusBadge}
             />
           </Reveal>
 
@@ -190,6 +228,7 @@ export function FeaturedProducts({
               visitAria={visitAria(kontrakPaham.name, kontrakPaham.domain)}
               copyAria={copyAria(kontrakPaham.name)}
               copiedMessage={copiedMessage}
+              statusBadge={statusBadge}
             />
           </Reveal>
 
@@ -199,6 +238,7 @@ export function FeaturedProducts({
               visitAria={visitAria(griyaLapor.name, griyaLapor.domain)}
               copyAria={copyAria(griyaLapor.name)}
               copiedMessage={copiedMessage}
+              statusBadge={statusBadge}
               variant="wide"
             />
           </Reveal>

@@ -94,6 +94,7 @@ export default function Home() {
           visitAria={t.featured.visitAria}
           copyAria={t.clipboard.copyAria}
           copiedMessage={t.clipboard.copied}
+          statusBadge={t.featured.statusBadge}
         />
 
         <SecondaryProducts

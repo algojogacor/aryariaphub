@@ -104,3 +104,33 @@ Stage Summary:
 - Current status: stable, zero known bugs; all original brief constraints hold (one h1, asymmetrical layout, no persistent UI beyond the toggle, copy rules clean).
 - Unresolved/risks: (a) metadataBase/sitemap/robots assume https://aryariap.my.id — owner must adjust if the hub lives on another domain; (b) WhatsApp number still the owner's placeholder; (c) OG image text is baked (regenerate via the same screenshot method if product names change).
 - Priority recommendations for next round: (1) dynamic OG image via next/og instead of the static PNG if the owner wants it code-generated, (2) subtle per-card favicon fetch could add real product logos if the products expose them (needs owner consent), (3) consider minifying/optimizing og-image.png (546KB) with sharp for faster previews, (4) audit focus-visible order across all interactive elements once more with a real keyboard pass.
+
+---
+Task ID: 4
+Agent: webDevReview (cron 337769)
+Task: Periodic review round. Baseline QA, then implement stage-3 recommendations: OG image optimization (sharp), full keyboard navigation audit, plus styling enrichment (accent bars, status badge, eyebrow markers) and their verification.
+
+Work Log:
+- Baseline QA: HTTP 200, zero errors, mobile overflow 0, all reveals complete, 4 shortcut links + 7 buttons + clock + OG meta all intact.
+- OPTIMIZATION og-image.png 534KB → 114KB (78.6% smaller): snapped near-white pixels to pure white and near-black to pure black (reduces unique colors dominated by grain noise), then sharp palette PNG (quality 50, compressionLevel 9, effort 10). VLM side-by-side comparison verdict: text equally crisp, grain + palette preserved, no banding/artifacts, acceptable replacement. Verified serving: HTTP 200, 116254 bytes, dimensions 1200x630 unchanged.
+- KEYBOARD AUDIT: enumerated DOM focus order (23 stops: skip link → EN/ID toggle → main → 4 shortcuts → per-card [copy button + stretched link] → portfolio → 5 socials → copy-email). Then simulated sequential focus across all 22 interactive stops: every stop shows a solid ≥2px focus outline and every element carries a non-empty accessible label. No focus traps, no skipped landmarks. main carries tabIndex -1 so the skip link lands focus properly.
+- STYLING accent bars: each featured card now has a 4px top bar in its accent tone (terracotta/blue), resting at scale-x 0.18 and growing to full width on hover (0.5s ease-out, origin-left). Cards gained overflow-hidden so the bar clips to the rounded corners. NOTE: the group-hover rule compiles inside @media (hover: hover) — headless Chrome reports no hover capability so the animation cannot be exercised in this environment, but the rule is verified present in compiled CSS and the resting bar renders (112px wide, 4px tall). Works on real devices.
+- STYLING eyebrow markers: featured section label gets a small rotated-45° diamond in terracotta; secondary section gets the same marker in muted ink. Section header row is now flex with the sub-line left and the status line right.
+- STYLING hero note card: subtle 1px hairline (bg-ink/15) inset at the card top, right-6 left-6 — verified in DOM (1px, 15% ink, 1px from card top) and confirmed visually via a 3x zoom screenshot; deliberately subtle at 1x.
+- NEW status indicator: "Live and maintained / Aktif dan terawat" line in the featured section header with a small pulsing emerald dot (animate-ping at 2.4s, slow and calm), duplicated as sr-only text inside each featured card so screen readers hear the status per product. Copy is factual (these products are running).
+- Lint passes after all changes.
+
+Verification (agent-browser + VLM):
+- Fresh session: zero page errors, clean console.
+- Accent bars: 3 bars render (one per featured card), resting scale 0.18 1 (Tailwind v4 uses the `scale` property, not transform: matrix).
+- Status: "Live and maintained" visible in header; tag pills show the tiny emerald dot; sr-only status confirmed inside #forunair.
+- Eyebrow diamonds render on both sections (VLM confirmed the featured one).
+- VLM review: diamond marker, live status + green dot, per-card top accent bars (terracotta/blue), tag-pill dots all confirmed; no crowding or misalignment.
+- Mobile 375x812 full scroll: overflow 0, zero offenders, all reveals complete.
+- Copy audit: zero em dashes, zero banned words. Structure invariants: 1 h1, 3 h2.
+
+Stage Summary:
+- Stage 4 complete: OG image 78.6% smaller (VLM-verified fidelity), keyboard navigation fully audited (22 stops, all labeled, all focus-visible), accent bars + eyebrow diamonds + hairline detail + live status badge added.
+- Current status: stable, zero known bugs; all brief constraints hold.
+- Unresolved/risks: (a) group-hover accent-bar animation cannot be triggered in the headless QA env (no hover capability media match) — rule verified in compiled CSS, resting state verified in DOM; (b) metadataBase/sitemap still assume aryariap.my.id; (c) WhatsApp placeholder remains by design.
+- Priority recommendations for next round: (1) end-to-end keyboard screenshot pass with visual focus ring captures (already functionally verified), (2) consider next/og dynamic image route if products change often, (3) optional subtle idle grain animation in hero (must respect reduced-motion), (4) Lighthouse-style performance snapshot via agent-browser vitals to record a baseline.

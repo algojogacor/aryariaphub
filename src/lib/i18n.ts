@@ -89,6 +89,7 @@ export interface Copy {
     sub: string;
     desc: Record<string, string>;
     visitAria: (name: string, domain: string) => string;
+    statusBadge: string;
   };
   secondary: {
     label: string;
@@ -156,6 +157,7 @@ export const copy: Record<Lang, Copy> = {
           "A bookkeeping app for PPOB agents. Log transactions, track income, and manage daily reports in one place.",
       },
       visitAria: (name, domain) => `Visit ${name} at ${domain}`,
+      statusBadge: "Live and maintained",
     },
     secondary: {
       label: "Everything else",
@@ -223,6 +225,7 @@ export const copy: Record<Lang, Copy> = {
           "Aplikasi pencatatan keuangan untuk agen PPOB. Catat transaksi, pantau pemasukan, dan kelola laporan harian dalam satu tempat.",
       },
       visitAria: (name, domain) => `Buka ${name} di ${domain}`,
+      statusBadge: "Aktif dan terawat",
     },
     secondary: {
       label: "Sisanya",

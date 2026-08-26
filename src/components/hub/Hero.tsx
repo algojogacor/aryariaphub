@@ -94,7 +94,11 @@ export function Hero({ copy, shortcuts }: HeroProps) {
 
           {/* Side note, offset lower for an editorial stagger */}
           <aside className="lg:col-span-4 lg:col-start-9 lg:mt-28">
-            <div className="rounded-lg border border-ink/10 bg-surface p-6 sm:p-7">
+            <div className="relative rounded-lg border border-ink/10 bg-surface p-6 sm:p-7">
+              <span
+                aria-hidden="true"
+                className="absolute top-0 right-6 left-6 h-px bg-ink/15"
+              />
               <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-action uppercase">
                 {copy.noteLabel}
               </p>

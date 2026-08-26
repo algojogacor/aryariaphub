@@ -34,8 +34,12 @@ export function SecondaryProducts({
           <div className="mb-8 sm:mb-10">
             <p
               id="secondary-heading"
-              className="text-[0.7rem] font-semibold tracking-[0.22em] text-ink/45 uppercase sm:text-xs"
+              className="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-ink/45 uppercase sm:text-xs"
             >
+              <span
+                aria-hidden="true"
+                className="inline-block h-2 w-2 rotate-45 bg-ink/30"
+              />
               {label}
             </p>
             <p className="mt-3 text-[0.95rem] text-ink/55">{sub}</p>
