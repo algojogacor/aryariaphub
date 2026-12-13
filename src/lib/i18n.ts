@@ -184,7 +184,7 @@ export interface Copy {
 export const copy: Record<Lang, Copy> = {
   en: {
     htmlLang: "en",
-    metaTitle: "aryariap - products by one person",
+    metaTitle: "Arya Rizky Ardhi Pratama — Product Builder dari Surabaya",
     skipToContent: "Skip to content",
     langAnnouncement: {
       en: "Language set to English",
@@ -311,7 +311,7 @@ export const copy: Record<Lang, Copy> = {
   },
   id: {
     htmlLang: "id",
-    metaTitle: "aryariap - produk karya satu orang",
+    metaTitle: "Arya Rizky Ardhi Pratama — Product Builder dari Surabaya",
     skipToContent: "Lewati ke konten utama",
     langAnnouncement: {
       en: "Bahasa diganti ke Bahasa Inggris",

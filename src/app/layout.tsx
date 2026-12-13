@@ -25,7 +25,7 @@ export const metadata: Metadata = {
      be clobbered by a static metadata title on re-renders. The server
      still emits the English title for crawlers. */
   description:
-    "A single page listing the products built by Arya Rizky Ardhi Pratama: ForUnair, KontrakPaham, GriyaLapor, and more. Working tools, made in Surabaya.",
+    "Arya Rizky Ardhi Pratama adalah product builder dari Surabaya dan mahasiswa Fakultas Hukum Universitas Airlangga (UNAIR) yang membangun legal tech dan produk web; ia juga menerima proyek freelance website untuk bisnis dan UMKM.",
   alternates: {
     canonical: "/",
     /* The hub is bilingual client-side; the Indonesian version is
@@ -39,6 +39,11 @@ export const metadata: Metadata = {
   keywords: [
     "aryariap",
     "Arya Rizky Ardhi Pratama",
+    "Arya Rizky",
+    "Arya UNAIR",
+    "Arya Rizky UNAIR",
+    "Arya developer",
+    "Arya dev",
     "ForUnair",
     "KontrakPaham",
     "GriyaLapor",
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Arya Rizky Ardhi Pratama" }],
   openGraph: {
-    title: "aryariap - products by one person",
+    title: "Arya Rizky Ardhi Pratama — Product Builder dari Surabaya",
     description:
       "One place to find every product built by Arya Rizky Ardhi Pratama. Working tools, made in Surabaya.",
     siteName: "aryariap",
@@ -64,7 +69,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "aryariap - products by one person",
+    title: "Arya Rizky Ardhi Pratama — Product Builder dari Surabaya",
     description:
       "One place to find every product built by Arya Rizky Ardhi Pratama. Working tools, made in Surabaya.",
     images: ["/og-image.png"],
@@ -101,7 +106,12 @@ const jsonLd = {
     {
       "@type": "Person",
       name: "Arya Rizky Ardhi Pratama",
-      alternateName: "aryariap",
+      alternateName: ["aryariap", "Arya Rizky"],
+      jobTitle: "Product Builder",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Universitas Airlangga",
+      },
       url: "https://portfolio.aryariap.my.id",
       email: "mailto:aryarizkyardhipratama@gmail.com",
       homeLocation: {
@@ -112,8 +122,11 @@ const jsonLd = {
           addressCountry: "ID",
         },
       },
-      knowsAbout: ["Law", "Web development"],
+      knowsAbout: ["Legal technology", "Law", "Web development", "Product building"],
       sameAs: [
+        "https://portfolio.aryariap.my.id",
+        "https://aryariap.my.id",
+        "https://kontrakpaham.aryariap.my.id",
         "https://instagram.com/aryarizky04",
         "https://www.linkedin.com/in/aryarizkyardhipratama/",
         "https://github.com/algojogacor",
